@@ -59,6 +59,7 @@
             "content": "@js:\nvar javaImport = new JavaImporter();\njavaImport.importPackage(\n    Packages.java.lang,\n    Packages.javax.crypto.spec,\n    Packages.javax.crypto,\n    Packages.java.util\n);\nwith(javaImport) {\n    function decode(content) {\n        var ivEncData = Base64.getDecoder().decode(String(content));\n        var key = SecretKeySpec(String(\"242ccb8230d709e1\").getBytes(), \"AES\");\n        var iv = IvParameterSpec(Arrays.copyOfRange(ivEncData, 0, 16));\n        var chipher = Cipher.getInstance(\"AES/CBC/PKCS5Padding\");\n        chipher.init(2, key, iv);\n        return String(chipher.doFinal(Arrays.copyOfRange(ivEncData, 16, ivEncData.length)));\n    }\n}\n\n\nsign_key='d3dGiJc651gSQ8w1'\n\nparams={'id':String(java.get('bid')),'chapterId':String(baseUrl.split(\"/\").pop())}\n\nvar urlEncode = function (param, key, encode) {  \n  if(param==null) return '';  \n  var paramStr = '';  \n  var t = typeof (param);  \n  if (t == 'string' || t == 'number' || t == 'boolean') {  \n    paramStr += '&' + key + '=' + ((encode==null||encode) ? encodeURIComponent(param) : param);  \n  } else {  \n    for (var i in param) {  \n      var k = key == null ? i : key + (param instanceof Array ? '[' + i + ']' : '.' + i);  \n      paramStr += urlEncode(param[i], k, encode);  \n    }\n  }\n  return paramStr;\n};\n\nparamSign=String(java.md5Encode(Object.keys(params).sort().reduce((pre,n)=>pre+n+'='+params[n],'')+sign_key))\nparams['sign']=paramSign\nurl=\"https://api-ks.wtzw.com/api/v1/chapter/content?\"+urlEncode(params)\ndecode(JSON.parse(java.ajax(url+','+java.get(\"headers\"))).data.content)\n\n"
         },
         "key": "https://api-bc.wtzw.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "data.books",
             "name": "original_title",
@@ -100,7 +101,6 @@
         "contentRule": {
             "content": "@js:\nvar javaImport = new JavaImporter();\njavaImport.importPackage(\n    Packages.java.lang,\n    Packages.javax.crypto.spec,\n    Packages.javax.crypto,\n    Packages.java.util\n);\nwith(javaImport) {\n    function decode(content) {\n        var ivEncData = Base64.getDecoder().decode(String(content));\n        var key = SecretKeySpec(String(\"242ccb8230d709e1\").getBytes(), \"AES\");\n        var iv = IvParameterSpec(Arrays.copyOfRange(ivEncData, 0, 16));\n        var chipher = Cipher.getInstance(\"AES/CBC/PKCS5Padding\");\n        chipher.init(2, key, iv);\n        return String(chipher.doFinal(Arrays.copyOfRange(ivEncData, 16, ivEncData.length)));\n    }\n}\n\n\nsign_key='d3dGiJc651gSQ8w1'\n\nparams={'id':String(java.get('bid')),'chapterId':String(baseUrl.split(\"/\").pop())}\n\nvar urlEncode = function (param, key, encode) {  \n  if(param==null) return '';  \n  var paramStr = '';  \n  var t = typeof (param);  \n  if (t == 'string' || t == 'number' || t == 'boolean') {  \n    paramStr += '&' + key + '=' + ((encode==null||encode) ? encodeURIComponent(param) : param);  \n  } else {  \n    for (var i in param) {  \n      var k = key == null ? i : key + (param instanceof Array ? '[' + i + ']' : '.' + i);  \n      paramStr += urlEncode(param[i], k, encode);  \n    }\n  }\n  return paramStr;\n};\n\nparamSign=String(java.md5Encode(Object.keys(params).sort().reduce((pre,n)=>pre+n+'='+params[n],'')+sign_key))\nparams['sign']=paramSign\nurl=\"https://api-ks.wtzw.com/api/v1/chapter/content?\"+urlEncode(params)\ndecode(JSON.parse(java.ajax(url+','+java.get(\"headers\"))).data.content)\n\n"
         },
-        "loginJs": "",
         "tag": "七猫小说"
     },
     {
@@ -153,6 +153,7 @@
             "content": "<js>java.aesBase64DecodeToString(JSON.parse(result).data,\"NOVELS2019031200\",\"AES/ECB/PKCS5Padding\",\"\")</js>$"
         },
         "key": "https://api.whcon.net#t125",
+        "loginJs": "",
         "searchRule": {
             "bookList": "<js>java.aesBase64DecodeToString(JSON.parse(result).data,\"NOVELS2019031200\",\"AES/ECB/PKCS5Padding\",\"\")</js>$",
             "name": "book_title@put:{id:$.book_id}",
@@ -184,7 +185,6 @@
         "contentRule": {
             "content": "<js>java.aesBase64DecodeToString(JSON.parse(result).data,\"NOVELS2019031200\",\"AES/ECB/PKCS5Padding\",\"\")</js>$"
         },
-        "loginJs": "",
         "tag": "阅民▪︎API"
     },
     {
@@ -253,6 +253,7 @@
             "imageStyle": "0"
         },
         "key": "http://m.yuedu.163.com",
+        "loginJs": "https://m.yuedu.163.com/login.do",
         "searchRule": {
             "bookList": "data.books[*]\n@js:JSON.parse(result).map(o=> {\n    var J = org.jsoup.Jsoup.parse(java.ajax(baseUrl.match(/(.+?\\/\\/.+?\\/)/)[1] + 'source/' + o.sourceUuid));\n    return {\n        name: o.title,\n        author: o.author,\n        tags: o.keyName,\n        num:o.showTotalCount+'字',\n        latest: String(J.select('.m-book-recent a').text()).replace(/[\\(（【].*[求更谢乐发合].*[】）\\)]/,'') +String(J.select('.m-book-recent p').text()).replace(/\\s*(\\d+-\\d+-\\d+).+/, '（$1）').replace(/\\s*(\\d+)月(\\d+)日.+/, '（$1-$2）'),\n        intro: o.description.replace(/<\\/?\\w+>/g, '').trim(),\n        cover: o.coverImage,\n        catalogUrl: '/reader/book/info.json?catalog_only=true&source_uuid=' + o.sourceUuid\n    }\n});",
             "name": "name",
@@ -300,7 +301,6 @@
             "sourceRegex": "",
             "imageStyle": "0"
         },
-        "loginJs": "https://m.yuedu.163.com/login.do",
         "tag": "网易云"
     },
     {
@@ -354,6 +354,7 @@
             "content": "ChapterContent@js:\nfunction p(e) {\n    return e.split(\"\").map(function (e) {\n        return e.match(/[A-Za-z]/) ? (c = Math.floor(e.charCodeAt(0) / 97), k = (e.toLowerCase().charCodeAt(0) - 83) % 26 || 26, String.fromCharCode(k + (0 == c ? 64 : 96))) : e\n    }).join(\"\")\n}\njava.base64Decode(p(result))"
         },
         "key": "http://xiaoshuo.uc.cn",
+        "loginJs": "",
         "searchRule": {
             "bookList": "$.data",
             "name": "title",
@@ -388,7 +389,6 @@
         "contentRule": {
             "content": "ChapterContent@js:\nfunction p(e) {\n    return e.split(\"\").map(function (e) {\n        return e.match(/[A-Za-z]/) ? (c = Math.floor(e.charCodeAt(0) / 97), k = (e.toLowerCase().charCodeAt(0) - 83) % 26 || 26, String.fromCharCode(k + (0 == c ? 64 : 96))) : e\n    }).join(\"\")\n}\njava.base64Decode(p(result))"
         },
-        "loginJs": "",
         "tag": "UC小说"
     },
     {
@@ -456,6 +456,7 @@
             "sourceRegex": ""
         },
         "key": "https://www.17k.com",
+        "loginJs": "https://passport.17k.com/login",
         "searchRule": {
             "bookList": ".textlist!0\n<js>\nresult.toArray().map(o=>{\n    var detail = String(o.select('dt a').attr('href')).replace('//','https://');\n    var J = org.jsoup.Jsoup.parse(java.ajax(detail));\n    return {\n       name:  o.select('dt a').text(),\n       author:String(o.select('.ls a').text()).replace('作者：',''),\n       tags:  String(o.select('.bq span:eq(1)').text()).replace('类别：',''),\n       num: String(o.select('.bq span:eq(2)').text()).replace('字数：',''),\n       latest: String(J.select('dl.NewsChapter a').last().text()).replace(/[\\(（].*[求更谢乐发订合补加].*[）\\)]/,''),\n       intro: String(o.select('li:eq(2)').text()).replace('简介：','').trim(),\n       cover: o.select('img').attr('src'),\n       catalogUrl: 'https://www.17k.com'+J.select('.read a').attr('href')\n    }\n});\n</js>",
             "name": "name",
@@ -502,7 +503,6 @@
             "webJs": "",
             "sourceRegex": ""
         },
-        "loginJs": "https://passport.17k.com/login",
         "tag": "17K小说"
     },
     {
@@ -558,6 +558,7 @@
             "imageStyle": "FULL"
         },
         "key": "https://wap.faloo.com",
+        "loginJs": "https://u.faloo.com/regist/login.aspx?backUrl=https%3a%2f%2fwap.faloo.com%2f",
         "searchRule": {
             "bookList": ".novelList li",
             "name": "a.1@text",
@@ -593,7 +594,6 @@
             "replaceRegex": "##本书来自.*|本书由飞卢.*|用飞卢.*",
             "imageStyle": "FULL"
         },
-        "loginJs": "https://u.faloo.com/regist/login.aspx?backUrl=https%3a%2f%2fwap.faloo.com%2f",
         "tag": "飞卢小说"
     },
     {
@@ -652,6 +652,7 @@
             "content": ".charpterContent@html"
         },
         "key": "https://wap.cmread.com",
+        "loginJs": "https://passport.migu.cn/login",
         "searchRule": {
             "bookList": ".cmr-book-list li",
             "name": "span.0@text",
@@ -690,7 +691,6 @@
         "contentRule": {
             "content": ".charpterContent@html"
         },
-        "loginJs": "https://passport.migu.cn/login",
         "tag": "咪咕阅读"
     },
     {
@@ -747,6 +747,7 @@
             "imageStyle": "0"
         },
         "key": "http://www.azycjd.com",
+        "loginJs": "http://www.azycjd.com/webnovelmis/mobile/mlogin",
         "searchRule": {
             "bookList": ".list_main li",
             "name": "h3@text",
@@ -784,7 +785,6 @@
             "content": ".novel@p@text",
             "imageStyle": "0"
         },
-        "loginJs": "http://www.azycjd.com/webnovelmis/mobile/mlogin",
         "tag": "四月天"
     },
     {
@@ -846,6 +846,7 @@
             "replaceRegex": "##百里中文网.*"
         },
         "key": "http://www.bailizw.com",
+        "loginJs": "http://www.bailizw.com/account/login",
         "searchRule": {
             "bookList": ".secd-rank-list",
             "name": "a.1@text",
@@ -887,7 +888,6 @@
             "content": "#j_content@html",
             "replaceRegex": "##百里中文网.*"
         },
-        "loginJs": "http://www.bailizw.com/account/login",
         "tag": "千里中文"
     },
     {
@@ -939,6 +939,7 @@
             "webJs": "getDecode();$('#content').html();"
         },
         "key": "https://www.clewxx.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".list @class.book_data",
             "name": "h1 @text",
@@ -969,7 +970,6 @@
             "content": ".content @p @textNodes",
             "webJs": "getDecode();$('#content').html();"
         },
-        "loginJs": "",
         "tag": "醋溜儿网"
     },
     {
@@ -1322,6 +1322,7 @@
             "content": "$.data.content##<!--go-->|千千.*最新章节！|<!--over-->|zt0G|.*第.*章.*"
         },
         "key": "https://api.pigqq.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "$..data[*]",
             "name": "$.Name",
@@ -1360,7 +1361,6 @@
         "contentRule": {
             "content": "$.data.content##<!--go-->|千千.*最新章节！|<!--over-->|zt0G|.*第.*章.*"
         },
-        "loginJs": "",
         "tag": "笔趣阁"
     },
     {
@@ -1430,6 +1430,7 @@
             "imageStyle": "0"
         },
         "key": "https://sma.yueyouxs.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "$..list[*]",
             "name": "$.bookName##\\（.*|\\(.*|免费阅读|全文.*阅读|最新章节",
@@ -1478,7 +1479,6 @@
             "replaceRegex": "",
             "imageStyle": "0"
         },
-        "loginJs": "",
         "tag": "阅友小说"
     },
     {
@@ -1533,6 +1533,7 @@
             "nextContentUrl": ""
         },
         "key": "http://www.zwduxs.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tag.tr!0",
             "name": "tag.td.0@tag.a@text##\\（.*|\\(.*|免费阅读|全文.*阅读|最新章节|笔趣阁|小说",
@@ -1567,7 +1568,6 @@
             "content": "id.content@html##您可以在百度里.*查找最新章节！",
             "nextContentUrl": ""
         },
-        "loginJs": "",
         "tag": "八一中文"
     },
     {
@@ -1626,6 +1626,7 @@
             "nextContentUrl": "text.下一页@href"
         },
         "key": "https://www.81zw.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.result-list@class.result-item result-game-item",
             "name": "class.result-game-item-detail@tag.h3@tag.a@tag.a@text##\\（.*|\\(.*|免费阅读|全文.*阅读|最新章节|小说|笔趣阁",
@@ -1663,7 +1664,6 @@
             "content": "id.nr1@html",
             "nextContentUrl": "text.下一页@href"
         },
-        "loginJs": "",
         "tag": "八一中文②"
     },
     {
@@ -1726,6 +1726,7 @@
             "imageStyle": "0"
         },
         "key": "https://www.280xs.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.nr@tag.li",
             "name": "h2@tag.a@text##\\（.*|\\(.*|免费阅读|全文.*阅读|最新章节|笔趣阁",
@@ -1767,7 +1768,6 @@
             "content": "id.book_text@html##请记住本书.*|.*免费阅读！|fpzw|一秒记住.*免费阅读！|.*第.*章.*",
             "imageStyle": "0"
         },
-        "loginJs": "",
         "tag": "顶点小说①"
     },
     {
@@ -1822,6 +1822,7 @@
             "content": "id.content@html##（本章未完，请翻页）|（本章完）"
         },
         "key": "https://www.230book.net/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "id.main@tr!0",
             "name": "tag.a.0@text",
@@ -1856,7 +1857,6 @@
         "contentRule": {
             "content": "id.content@html##（本章未完，请翻页）|（本章完）"
         },
-        "loginJs": "",
         "tag": "顶点小说②"
     },
     {
@@ -1915,6 +1915,7 @@
             "replaceRegex": "##<!--go--> "
         },
         "key": "https://www.sbooktxt.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.result-list@class.result-item result-game-item",
             "name": "class.result-game-item-detail@tag.h3@tag.a@text##\\（.*|\\(.*|免费阅读|全文.*阅读|最新章节|小说|笔趣阁|免费.*",
@@ -1953,7 +1954,6 @@
             "nextContentUrl": "text.下一页@href",
             "replaceRegex": "##<!--go--> "
         },
-        "loginJs": "",
         "tag": "顶点小说③"
     },
     {
@@ -2011,6 +2011,7 @@
             "content": "id.content@textNodes##请记住本书.*cc"
         },
         "key": "https://www.biquge99.cc/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.bookbox",
             "name": "class.bookname@tag.a@text##\\（.*|\\(.*|免费阅读|全文.*阅读|最新章节|笔趣阁|小说",
@@ -2047,7 +2048,6 @@
         "contentRule": {
             "content": "id.content@textNodes##请记住本书.*cc"
         },
-        "loginJs": "",
         "tag": "笔趣阁③"
     },
     {
@@ -2103,6 +2103,7 @@
             "nextContentUrl": ""
         },
         "key": "https://www.xbiquge.la/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tag.tr!0",
             "name": "tag.td.0@tag.a@text##\\（.*|\\(.*|免费阅读|全文.*阅读|最新章节|笔趣阁|小说",
@@ -2137,7 +2138,6 @@
             "content": "id.content@html##亲,点击进去,给个好.*漂亮的老婆哦!|手机站全新改版.*广告清新阅读！",
             "nextContentUrl": ""
         },
-        "loginJs": "",
         "tag": "笔趣阁⑥"
     },
     {
@@ -2194,6 +2194,7 @@
             "nextContentUrl": ""
         },
         "key": "http://www.xibiquge.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tag.tr!0||tag.html",
             "name": "tag.td.0@tag.a@text||[property=og:novel:book_name]@content##\\（.*|\\(.*|免费阅读|全文.*阅读|最新章节|小说|笔趣阁",
@@ -2230,7 +2231,6 @@
             "content": "id.content@html##您可以在百度里.*查找最新章节！",
             "nextContentUrl": ""
         },
-        "loginJs": "",
         "tag": "笔趣阁⑨"
     },
     {
@@ -2287,6 +2287,7 @@
             "content": "id.content@textNodes"
         },
         "key": "https://www.xbiquwx.la/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tag.tr!0",
             "name": "class.odd.0@tag.a@text",
@@ -2322,7 +2323,6 @@
         "contentRule": {
             "content": "id.content@textNodes"
         },
-        "loginJs": "",
         "tag": "笔趣阁⑮"
     },
     {
@@ -2390,6 +2390,7 @@
             "sourceRegex": ""
         },
         "key": "https://www.ishubao.org/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tag.tr!0",
             "name": "tag.a.0@text",
@@ -2436,7 +2437,6 @@
             "webJs": "",
             "sourceRegex": ""
         },
-        "loginJs": "",
         "tag": "爱书包"
     },
     {
@@ -2491,6 +2491,7 @@
             "imageStyle": "0"
         },
         "key": "https://www.zjsw.org/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "id.alistbox",
             "name": "h2@a@text##\\（.*|\\(.*|免费阅读|全文.*阅读|最新章节",
@@ -2524,7 +2525,6 @@
             "content": "id.content@html##百镀一下.*第一时间免费阅读。|.*zjsw.*|本站.*zw|－－|－|一秒记住.*免费阅读！|●：iw0",
             "imageStyle": "0"
         },
-        "loginJs": "",
         "tag": "爪机书屋"
     },
     {
@@ -2579,6 +2579,7 @@
             "content": "id.content@html##推荐.*新书.*|手机用户.*阅读体验。"
         },
         "key": "https://www.zmccx.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tag.tr!0",
             "name": "class.even.0@tag.a.0@text",
@@ -2613,7 +2614,6 @@
         "contentRule": {
             "content": "id.content@html##推荐.*新书.*|手机用户.*阅读体验。"
         },
-        "loginJs": "",
         "tag": "天域小说网"
     },
     {
@@ -2671,6 +2671,7 @@
             "content": "id.content@html##恋上你看书网.*最新章节！|uu看书.*com|请记住本书首发域名\\：\\。|手机版更新最快网址："
         },
         "key": "https://www.630shu.net/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tag.tr",
             "name": "tag.td.0@tag.a@text",
@@ -2708,7 +2709,6 @@
         "contentRule": {
             "content": "id.content@html##恋上你看书网.*最新章节！|uu看书.*com|请记住本书首发域名\\：\\。|手机版更新最快网址："
         },
-        "loginJs": "",
         "tag": "恋上你看书"
     },
     {
@@ -2765,6 +2765,7 @@
             "replaceRegex": ""
         },
         "key": "https://www.lingyutxt.net/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.novelslist2@tag.li!0",
             "name": "class.s2@tag.a.0@text##\\（.*|\\(.*|免费阅读|全文.*阅读|最新章节",
@@ -2801,7 +2802,6 @@
             "nextContentUrl": "text.下一页@href",
             "replaceRegex": ""
         },
-        "loginJs": "",
         "tag": "灵域小说"
     },
     {
@@ -2858,6 +2858,7 @@
             "content": "id.content@html##天才一秒记住.*无广告！|一秒记住.*ｃｃ|首发网址.*ｃｃ|记住网址.*ｃｃ|一秒记住.*ｃc|首发网址.*ｃc|记住网址.*ｃc"
         },
         "key": "https://www.miaoshu5.cc/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.novelslist2@tag.li!0",
             "name": "class.s2@tag.a@text",
@@ -2894,7 +2895,6 @@
         "contentRule": {
             "content": "id.content@html##天才一秒记住.*无广告！|一秒记住.*ｃｃ|首发网址.*ｃｃ|记住网址.*ｃｃ|一秒记住.*ｃc|首发网址.*ｃc|记住网址.*ｃc"
         },
-        "loginJs": "",
         "tag": "秒书屋"
     },
     {
@@ -2951,6 +2951,7 @@
             "content": "id.content@html##<!--go--> |<!--over--> "
         },
         "key": "https://www.yruan.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tag.tr!0",
             "name": "tag.td.0@tag.a@text",
@@ -2987,7 +2988,6 @@
         "contentRule": {
             "content": "id.content@html##<!--go--> |<!--over--> "
         },
-        "loginJs": "",
         "tag": "亿软网"
     },
     {
@@ -3045,6 +3045,7 @@
             "content": "id.content@html##请记住本书首发.*com"
         },
         "key": "http://www.xyusk.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.bookbox",
             "name": "h4@a@text",
@@ -3081,7 +3082,6 @@
         "contentRule": {
             "content": "id.content@html##请记住本书首发.*com"
         },
-        "loginJs": "",
         "tag": "4小说"
     },
     {
@@ -3133,6 +3133,7 @@
             "content": "class.page-content@textNodes##免费小说，无弹窗小说网，txt下载，请记住蚂蚁阅读网www.mayitxt.com|\\*\\*\\*|一秒记住.*免费读！"
         },
         "key": "http://www.imayitxt.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.BOX@tag.tr!0",
             "name": "tag.td.2@text",
@@ -3164,7 +3165,6 @@
         "contentRule": {
             "content": "class.page-content@textNodes##免费小说，无弹窗小说网，txt下载，请记住蚂蚁阅读网www.mayitxt.com|\\*\\*\\*|一秒记住.*免费读！"
         },
-        "loginJs": "",
         "tag": "蚂蚁阅读"
     },
     {
@@ -3224,6 +3224,7 @@
             "content": "id.content@html##一秒记住.*无弹窗免费阅读！|小说部落.*最新章节！"
         },
         "key": "http://www.xiaoshuobuluo.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tag.tr||tag.html",
             "name": "tag.td.0@tag.a@text||[property=og:novel:book_name]@content##\\（.*|\\(.*|免费阅读|全文.*阅读|最新章节|小说|笔趣阁|免费.*",
@@ -3263,7 +3264,6 @@
         "contentRule": {
             "content": "id.content@html##一秒记住.*无弹窗免费阅读！|小说部落.*最新章节！"
         },
-        "loginJs": "",
         "tag": "小说部落"
     },
     {
@@ -3322,6 +3322,7 @@
             "nextContentUrl": "text.下一页@href"
         },
         "key": "https://xs.23sk.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.bookbox",
             "name": "h4@tag.a.0@text##\\（.*|\\(.*|免费阅读|全文.*阅读|最新章节|笔趣阁|小说",
@@ -3360,7 +3361,6 @@
             "content": "id.nr1@html##[a-zA-Z]+.V[^\\s]*[a-zA-Z]|[a-zA-Z]+.v[^\\s]*[a-zA-Z]|≦.*≧|..039;|\\[.*cn\\]|\\[.*info\\]",
             "nextContentUrl": "text.下一页@href"
         },
-        "loginJs": "",
         "tag": "天籁小说"
     },
     {
@@ -3418,6 +3418,7 @@
             "content": "id.content@html##飘天文学.*最新章节！|【看书领红包】关注.*现金红包！"
         },
         "key": "https://www.piaotian.org/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tag.tr",
             "name": "tag.td.0@tag.a@text",
@@ -3455,7 +3456,6 @@
         "contentRule": {
             "content": "id.content@html##飘天文学.*最新章节！|【看书领红包】关注.*现金红包！"
         },
-        "loginJs": "",
         "tag": "飘天文学②"
     },
     {
@@ -3512,6 +3512,7 @@
             "nextContentUrl": "text.下一页@href"
         },
         "key": "https://www.166xs.cc/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.novelslist2@ul@li",
             "name": "class.s2@a@text##\\（.*|\\(.*|免费阅读|全文.*阅读|最新章节",
@@ -3548,7 +3549,6 @@
             "content": "id.chaptercontent@textNodes##本小说.*无广告免费阅读。|：。：|一秒记住.*免费阅读！|.*第.*章.*|请退出转码.*阅读最新章节。|Μ.166xs.cc|特大好消息.*领取礼包100块钱话费。",
             "nextContentUrl": "text.下一页@href"
         },
-        "loginJs": "",
         "tag": "166小说网"
     },
     {
@@ -3608,6 +3608,7 @@
             "imageStyle": "0"
         },
         "key": "https://m.zhaishuyuan.org/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.bookbox",
             "name": "class.bookname@text",
@@ -3646,7 +3647,6 @@
             "replaceRegex": "##失败.*阅读模式！|禁止转码.*请退出阅读模式！",
             "imageStyle": "0"
         },
-        "loginJs": "",
         "tag": "斋书苑"
     },
     {
@@ -3705,6 +3705,7 @@
             "imageStyle": "0"
         },
         "key": "https://www.aixiaxsw.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tag.tbody@tag.tr!0",
             "name": "class.even.0@tag.a@text",
@@ -3743,7 +3744,6 @@
             "content": "id.content@html",
             "imageStyle": "0"
         },
-        "loginJs": "",
         "tag": "爱下书小说网"
     },
     {
@@ -3800,6 +3800,7 @@
             "content": "id.content@html##无弹窗小说网.*ＣＯＭ|读.*请记好本站.*org"
         },
         "key": "http://www.feisuwx.org/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.novelslist3@tag.li",
             "name": "class.s2@tag.a@text",
@@ -3836,7 +3837,6 @@
         "contentRule": {
             "content": "id.content@html##无弹窗小说网.*ＣＯＭ|读.*请记好本站.*org"
         },
-        "loginJs": "",
         "tag": "飞速小说"
     },
     {
@@ -3894,6 +3894,7 @@
             "content": "id.content@html##http.*html|天才一秒记住.*org|请记住本书首发域.*org"
         },
         "key": "http://www.gdbzkz.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.bookbox@class.p10",
             "name": "class.bookname@tag.a@text##\\（.*|\\(.*|免费阅读|全文.*阅读|最新章节|笔趣阁|小说",
@@ -3931,7 +3932,6 @@
         "contentRule": {
             "content": "id.content@html##http.*html|天才一秒记住.*org|请记住本书首发域.*org"
         },
-        "loginJs": "",
         "tag": "鬼吹灯"
     },
     {
@@ -3988,6 +3988,7 @@
             "content": "id.content@html##思路客小说网.*最新章节！|天才一秒记住.*无广告！|章节错误.*请耐心等待。"
         },
         "key": "http://www.siluke.cc/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.novelslist2@tag.li",
             "name": "class.s2@tag.a@text",
@@ -4024,7 +4025,6 @@
         "contentRule": {
             "content": "id.content@html##思路客小说网.*最新章节！|天才一秒记住.*无广告！|章节错误.*请耐心等待。"
         },
-        "loginJs": "",
         "tag": "思路客②"
     },
     {
@@ -4082,6 +4082,7 @@
             "replaceRegex": ""
         },
         "key": "https://www.qb5.tw/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tag.tr||id.bookdetail",
             "name": "class.odd.0@tag.a@text||id.info.0@h1@text##/.*",
@@ -4118,7 +4119,6 @@
             "content": "id.content@textNodes##全本小说网.*最新章节！|全本小说网.*最快更新|最新章节！|一秒记住.*免费阅读！|.*第.*章.*",
             "replaceRegex": ""
         },
-        "loginJs": "",
         "tag": "全本小说"
     },
     {
@@ -4169,6 +4169,7 @@
             "nextContentUrl": "text.下一页@href"
         },
         "key": "https://www.xlewen.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.novelslist2@ul@li||class.l@li",
             "name": "class.s2@a@text##\\（.*|\\(.*|免费阅读|全文.*阅读|最新章节",
@@ -4199,7 +4200,6 @@
             "content": "id.chaptercontent@textNodes##本小说.*无广告免费阅读。|：。：|一秒记住.*免费阅读！|.*第.*章.*|请退出转码.*阅读最新章节。",
             "nextContentUrl": "text.下一页@href"
         },
-        "loginJs": "",
         "tag": "乐文小说①"
     },
     {
@@ -4258,6 +4258,7 @@
             "content": "id.content@html##笔趣阁.*最新章节！|最快更新.*最新章节！"
         },
         "key": "http://www.ibiqu.net/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tag.tr",
             "name": "tag.td.0@tag.a@text",
@@ -4296,7 +4297,6 @@
         "contentRule": {
             "content": "id.content@html##笔趣阁.*最新章节！|最快更新.*最新章节！"
         },
-        "loginJs": "",
         "tag": "笔趣阁"
     },
     {
@@ -4357,6 +4357,7 @@
             "nextContentUrl": "text.下—页@href"
         },
         "key": "http://www.kenshuzw.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.list_1.0@li",
             "name": "h4@text",
@@ -4396,7 +4397,6 @@
             "content": "class.article-con@textNodes",
             "nextContentUrl": "text.下—页@href"
         },
-        "loginJs": "",
         "tag": "啃书网"
     },
     {
@@ -4455,6 +4455,7 @@
             "nextContentUrl": "text.下一页@href##$##,{\"webView\":true}"
         },
         "key": "https://www.9biquge.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.novelslist2@tag.li!0",
             "name": "class.s2@tag.a@text",
@@ -4492,7 +4493,6 @@
             "content": "class.content_detail@html##一秒记住.*无弹窗免费阅读！|一秒记住.*com|首发网址.*com|记住网址.*om|看书网.*最新章节！|请记住本书首发域名\\：\\。|手机版网址：",
             "nextContentUrl": "text.下一页@href##$##,{\"webView\":true}"
         },
-        "loginJs": "",
         "tag": "笔趣阁⑳"
     },
     {
@@ -4550,6 +4550,7 @@
             "content": "id.htmlContent@html"
         },
         "key": "http://www.biquw.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.toplist@li",
             "name": "class.s1@a@text",
@@ -4587,7 +4588,6 @@
         "contentRule": {
             "content": "id.htmlContent@html"
         },
-        "loginJs": "",
         "tag": "笔趣网"
     },
     {
@@ -4646,6 +4646,7 @@
             "content": "id.content@html"
         },
         "key": "https://www.00shu.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tr!0",
             "name": "tag.td.0@a@text",
@@ -4684,7 +4685,6 @@
         "contentRule": {
             "content": "id.content@html"
         },
-        "loginJs": "",
         "tag": "00小说网"
     },
     {
@@ -4743,6 +4743,7 @@
             "content": "id.content@html##笔趣阁.*最新章节！|最快更新.*最新章节！"
         },
         "key": "http://www.xinbqg.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tag.tr!0",
             "name": "tag.td.0@tag.a@text",
@@ -4781,7 +4782,6 @@
         "contentRule": {
             "content": "id.content@html##笔趣阁.*最新章节！|最快更新.*最新章节！"
         },
-        "loginJs": "",
         "tag": "笔趣阁㉒"
     },
     {
@@ -4831,6 +4831,7 @@
             "nextContentUrl": "text.下一页@href"
         },
         "key": "http://h5.duduxiaoshuo.top/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.novelList@a",
             "name": "tag.div.0@text",
@@ -4860,7 +4861,6 @@
             "content": "id.ZhangjieNeirong@html##最新网址:",
             "nextContentUrl": "text.下一页@href"
         },
-        "loginJs": "",
         "tag": "笔趣阁㉕"
     },
     {
@@ -5092,6 +5092,7 @@
             "imageStyle": ""
         },
         "key": "https://www.idejian.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".rank_ullist li||.v_books li",
             "name": "a.1@text",
@@ -5135,7 +5136,6 @@
             "replaceRegex": "",
             "imageStyle": ""
         },
-        "loginJs": "",
         "tag": "得间小说"
     },
     {
@@ -5195,6 +5195,7 @@
             "imageStyle": "0"
         },
         "key": "https://www.69shu.io",
+        "loginJs": "",
         "searchRule": {
             "bookList": "tbody tr!0",
             "name": "td.0@text",
@@ -5235,7 +5236,6 @@
             "replaceRegex": "##69书吧.*|.*最新章节！",
             "imageStyle": "0"
         },
-        "loginJs": "",
         "tag": "69书吧②"
     },
     {
@@ -5294,6 +5294,7 @@
             "replaceRegex": "##\\s*您可以在百.*最新章节！\\s*|\\s*[\\(（]本章完[\\)）]\\s*"
         },
         "key": "http://www.zwduxs.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "id.nr",
             "name": "a.0@text##\\（.*|\\(.*|免费阅读|全文.*阅读|最新章节|笔趣阁|小说",
@@ -5332,7 +5333,6 @@
             "nextContentUrl": "",
             "replaceRegex": "##\\s*您可以在百.*最新章节！\\s*|\\s*[\\(（]本章完[\\)）]\\s*"
         },
-        "loginJs": "",
         "tag": "💠 八一中文"
     },
     {
@@ -5466,6 +5466,7 @@
             "imageStyle": "FULL"
         },
         "key": "https://manga.bilibili.com",
+        "loginJs": "https://manga.bilibili.com/",
         "searchRule": {
             "bookList": "$..list[*]||$.data",
             "name": "$.org_title||$.title##<.*?>",
@@ -5497,7 +5498,6 @@
             "content": "<js>\n//获取图像token\nfunction getImageToken(path){\nlet a={\n  urls: '[\\\"'+path+\"@748w.jpg\"+'\\\"]'\n},\nb={\n\"method\": \"POST\",\n\"body\": JSON.stringify(a),\n\"headers\": {\"Referer\":\"https://manga.bilibili.com/mc\"+java.get(\"bid\")+\"/\"+java.get(\"epid\")+\"?from=manga_detail\"}\n}\n\nURL=\"https://manga.bilibili.com/twirp/comic.v1.Comic/ImageToken?device=pc&platform=web,\"+JSON.stringify(b);\njava.setContent(java.ajax(URL));\nurl=java.getString(\"$..url\");\ntoken=java.getString(\"$..token\");\nreturn url+\"?token=\"+token\n}\n\nb={\n\"headers\": {\"Referer\":\"https://manga.bilibili.com/mc\"+java.get(\"bid\")+\"/\"+java.get(\"epid\")+\"?from=manga_detail\"}\n}\n//加了不会有水印??\n\njava.getStringList(\"$.data.images[*].path\").toArray().map(path=>{\nreturn '<img src=\"'+getImageToken(path)+\",\"+JSON.stringify(b)+'\">'\n}).join(\"\\n\")\n</js>",
             "imageStyle": "FULL"
         },
-        "loginJs": "https://manga.bilibili.com/",
         "tag": "哔哩哔哩"
     },
     {
@@ -5551,6 +5551,7 @@
             "imageStyle": "FULL"
         },
         "key": "https://www.mkzhan.com",
+        "loginJs": "https://www.mkzhan.com/login",
         "searchRule": {
             "bookList": ".common-comic-item||.top-list__box-item",
             "name": ".comic__title@text",
@@ -5583,7 +5584,6 @@
             "nextContentUrl": "",
             "imageStyle": "FULL"
         },
-        "loginJs": "https://www.mkzhan.com/login",
         "tag": "漫客栈"
     },
     {
@@ -5634,6 +5634,7 @@
             "imageStyle": "FULL"
         },
         "key": "http://m.kuaikanmanhua.com",
+        "loginJs": "http://m.kuaikanmanhua.com/mob/booklist",
         "searchRule": {
             "bookList": "$.data.topics||$.data.cards||$.hits.topicMessageList||$.hits",
             "name": "$.title.text||$.title",
@@ -5663,7 +5664,6 @@
             "content": ".ComicPics@img@html##data-src##src",
             "imageStyle": "FULL"
         },
-        "loginJs": "http://m.kuaikanmanhua.com/mob/booklist",
         "tag": "快看漫画"
     },
     {
@@ -5710,6 +5710,7 @@
             "imageStyle": "FULL"
         },
         "key": "https://m.dongmanmanhua.cn",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".daily_list li||$.titleList",
             "name": ".subj@text||$.title",
@@ -5735,7 +5736,6 @@
             "content": "@js:\neval(result.match(/(var imageList = \\[[\\s\\S]+?\\])/)[1]);\nhtml='';\nheader={\"Referer\":baseUrl}\nheaders={\n\"headers\": JSON.stringify(header)\n}\nfor(i in imageList){\nhtml+='<img src=\"'+imageList[i].url+','+JSON.stringify(headers)+'\">'\n}\nhtml",
             "imageStyle": "FULL"
         },
-        "loginJs": "",
         "tag": "咚漫"
     },
     {
@@ -5789,6 +5789,7 @@
             "imageStyle": "FULL"
         },
         "key": "https://m.zuimh.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".itemBox",
             "name": ".title@text##\\s.*",
@@ -5823,7 +5824,6 @@
             "webJs": "",
             "imageStyle": "FULL"
         },
-        "loginJs": "",
         "tag": "最漫画"
     },
     {
@@ -5869,6 +5869,7 @@
             "replaceRegex": "##【31小说网\\s*31xs\\.com】|www\\.31xs\\.net\\s*|(^|\\s+)...[，,]【[^【\\n】]*咪.?咪.?阅.?读[^\\u4e00-\\u9fa5]*(?:\\.com|app)[^】a-z0-9A-Z\\u4e00-\\u9fa5]*】[^\\n]+|【.*】|aiyueshuxiang.com|baimengshu.com"
         },
         "key": "http://www.31xs.net",
+        "loginJs": "",
         "searchRule": {
             "bookList": "id.bookcase_list@tag.tr",
             "name": "tag.a.0@text@put:{h:\"tag.a.0@href\"}",
@@ -5891,7 +5892,6 @@
             "content": "#content p:not(:matches(^[a-z\\s_-]+\\.[a-z\\s]+\\.[a-z\\s_-]+$))@text",
             "replaceRegex": "##【31小说网\\s*31xs\\.com】|www\\.31xs\\.net\\s*|(^|\\s+)...[，,]【[^【\\n】]*咪.?咪.?阅.?读[^\\u4e00-\\u9fa5]*(?:\\.com|app)[^】a-z0-9A-Z\\u4e00-\\u9fa5]*】[^\\n]+|【.*】|aiyueshuxiang.com|baimengshu.com"
         },
-        "loginJs": "",
         "tag": "31小说网"
     },
     {
@@ -5947,6 +5947,7 @@
             "replaceRegex": "##最新网址：\\s"
         },
         "key": "https://s.fjwhcbsh.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "data",
             "name": "name",
@@ -5979,7 +5980,6 @@
             "content": "data.content@js:java.aesBase64DecodeToString(result,\"Pxga!h*e4@T8xfOm\",\"AES/CBC/PKCS5Padding\",\"E&z!EHGLd$fli*8R\")",
             "replaceRegex": "##最新网址：\\s"
         },
-        "loginJs": "",
         "tag": "点点阅读"
     },
     {
@@ -6067,6 +6067,7 @@
             "content": "class.read-content@html"
         },
         "key": "https://www.qidian.com",
+        "loginJs": "https://www.qidian.com/all/",
         "searchRule": {
             "bookList": "<js>\npath='class.res-book-item';\nu=java.get('url');\nc=java.getElement(path);\nif (!c.length && result.includes('var buid')) {\n  cookie.removeCookie(source.getKey());\n  java.toast('在网页加载完成后，手动点击右上角 [√] 即可');\n  java.startBrowserAwait('https://www.qidian.com/all/','过起点搜索的 cookie 验证');\n  a=java.ajax(u);\n  java.setContent(a);\n  java.getElement(path);\n}\n</js>",
             "name": "class.book-info-title.0@tag.a.0@text",
@@ -6107,7 +6108,6 @@
         "contentRule": {
             "content": "class.read-content@html"
         },
-        "loginJs": "https://www.qidian.com/all/",
         "tag": "起点中文"
     },
     {
@@ -6273,6 +6273,7 @@
             "content": "$.data.content[*]"
         },
         "key": "https://so.html5.qq.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "$.data.state[?(@.dataName == 'novel_search_list')].items[*]",
             "name": "$.title",
@@ -6318,7 +6319,6 @@
         "contentRule": {
             "content": "$.data.content[*]"
         },
-        "loginJs": "",
         "tag": "松鹤庭沐"
     },
     {
@@ -6382,6 +6382,7 @@
             "content": "$.data.content[*]"
         },
         "key": "https://bookshelf.html5.qq.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "$.data.state[?(@.dataName == 'novel_search_list')].items[*]",
             "name": "$.title",
@@ -6422,7 +6423,6 @@
         "contentRule": {
             "content": "$.data.content[*]"
         },
-        "loginJs": "",
         "tag": "松鹤阅读"
     },
     {
@@ -6485,6 +6485,7 @@
             "replaceRegex": "##<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.1//EN\"\\s+\"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd\">"
         },
         "key": "https://api3-normal-lf.fqnovel.com",
+        "loginJs": "https://fanqienovel.com/",
         "searchRule": {
             "bookList": "$..book_data[*]",
             "name": "book_name",
@@ -6528,7 +6529,6 @@
             "sourceRegex": "",
             "replaceRegex": "##<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.1//EN\"\\s+\"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd\">"
         },
-        "loginJs": "https://fanqienovel.com/",
         "tag": "番茄小说 API3"
     },
     {
@@ -6589,6 +6589,7 @@
             "replaceRegex": "##<!--go-->|千千.*最新章节！|<!--over-->|zt0G|.*第.*章.*|\\s*[\\\\(（]本章完[\\)）]\\s*"
         },
         "key": "https://api.pigqq.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "$..data[*]",
             "name": "$.Name",
@@ -6628,7 +6629,6 @@
             "content": "$.data.content",
             "replaceRegex": "##<!--go-->|千千.*最新章节！|<!--over-->|zt0G|.*第.*章.*|\\s*[\\\\(（]本章完[\\)）]\\s*"
         },
-        "loginJs": "",
         "tag": "🌟 千千小说"
     },
     {
@@ -6688,6 +6688,7 @@
             "replaceRegex": "##\\{.*\\}"
         },
         "key": "https://api5-normal-lf.fqnovel.com/",
+        "loginJs": "https://fanqienovel.com/",
         "searchRule": {
             "bookList": "$.data.ret_data.*",
             "name": "title@put:{book_id: book_id}##<em>|<\\/em>",
@@ -6728,7 +6729,6 @@
             "content": "$..content<js>result</js>@@p@text",
             "replaceRegex": "##\\{.*\\}"
         },
-        "loginJs": "https://fanqienovel.com/",
         "tag": "番茄小说 API5"
     },
     {
@@ -6879,6 +6879,7 @@
             "replaceRegex": "##<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.1//EN\"\\s+\"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd\">"
         },
         "key": "https://api5-normal-lf.fqnovel.com",
+        "loginJs": "https://fanqienovel.com/",
         "searchRule": {
             "bookList": "$..book_data[*]||$..book_info[*]",
             "name": "book_name",
@@ -6915,7 +6916,6 @@
             "nextContentUrl": "",
             "replaceRegex": "##<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.1//EN\"\\s+\"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd\">"
         },
-        "loginJs": "https://fanqienovel.com/",
         "tag": "番茄小说"
     },
     {
@@ -6975,6 +6975,7 @@
             "replaceRegex": "##欢迎广大书友.*"
         },
         "key": "https://m.sdhear.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".hot_sale",
             "name": "p.0@text",
@@ -7015,7 +7016,6 @@
             "content": "#nr1@html",
             "replaceRegex": "##欢迎广大书友.*"
         },
-        "loginJs": "",
         "tag": "🎉 爱看小说"
     },
     {
@@ -7071,6 +7071,7 @@
             "content": "data.content@js:java.aesBase64DecodeToString(result,\"Pxga!h*e4@T8xfOm\",\"AES/CBC/PKCS5Padding\",\"E&z!EHGLd$fli*8R\")"
         },
         "key": "https://s.lansheweb.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "data",
             "name": "name",
@@ -7103,7 +7104,6 @@
         "contentRule": {
             "content": "data.content@js:java.aesBase64DecodeToString(result,\"Pxga!h*e4@T8xfOm\",\"AES/CBC/PKCS5Padding\",\"E&z!EHGLd$fli*8R\")"
         },
-        "loginJs": "",
         "tag": "值得阅读"
     },
     {
@@ -7154,6 +7154,7 @@
             "replaceRegex": "##.*看完记得收藏.*|\\s+本章没完.*|\\s+\"\\n|\\s\\/.*\\d+\\.html|\\s。：m.*"
         },
         "key": "https://m.123duw.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".NovelListDiv",
             "name": ".bt@text",
@@ -7183,7 +7184,6 @@
             "nextContentUrl": "text.下—页@href",
             "replaceRegex": "##.*看完记得收藏.*|\\s+本章没完.*|\\s+\"\\n|\\s\\/.*\\d+\\.html|\\s。：m.*"
         },
-        "loginJs": "",
         "tag": "🎉 一二三读"
     },
     {
@@ -7247,6 +7247,7 @@
             "content": "@js:\nvar javaImport = new JavaImporter();\njavaImport.importPackage(\n    Packages.java.lang,\n    Packages.javax.crypto.spec,\n    Packages.javax.crypto,\n    Packages.java.util\n);\nwith(javaImport) {\n    function decode(content) {\n        var ivEncData = Base64.getDecoder().decode(String(content));\n        var key = SecretKeySpec(String(\"242ccb8230d709e1\").getBytes(), \"AES\");\n        var iv = IvParameterSpec(Arrays.copyOfRange(ivEncData, 0, 16));\n        var chipher = Cipher.getInstance(\"AES/CBC/PKCS5Padding\");\n        chipher.init(2, key, iv);\n        return String(chipher.doFinal(Arrays.copyOfRange(ivEncData, 16, ivEncData.length)));\n    }\n}\n\n\nsign_key='d3dGiJc651gSQ8w1'\n\nparams={'id':String(java.get('bid')),'chapterId':String(baseUrl.split(\"/\").pop())}\n\nvar urlEncode = function (param, key, encode) {  \n  if(param==null) return '';  \n  var paramStr = '';  \n  var t = typeof (param);  \n  if (t == 'string' || t == 'number' || t == 'boolean') {  \n    paramStr += '&' + key + '=' + ((encode==null||encode) ? encodeURIComponent(param) : param);  \n  } else {  \n    for (var i in param) {  \n      var k = key == null ? i : key + (param instanceof Array ? '[' + i + ']' : '.' + i);  \n      paramStr += urlEncode(param[i], k, encode);  \n    }\n  }\n  return paramStr;\n};\n\nparamSign=String(java.md5Encode(Object.keys(params).sort().reduce((pre,n)=>pre+n+'='+params[n],'')+sign_key))\nparams['sign']=paramSign\nurl=\"https://api-ks.wtzw.com/api/v1/chapter/content?\"+urlEncode(params)\ndecode(JSON.parse(java.ajax(url+','+java.get(\"headers\"))).data.content)\n\n"
         },
         "key": "https://api-bc.wtzw.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "data.books",
             "name": "original_title",
@@ -7287,7 +7288,6 @@
         "contentRule": {
             "content": "@js:\nvar javaImport = new JavaImporter();\njavaImport.importPackage(\n    Packages.java.lang,\n    Packages.javax.crypto.spec,\n    Packages.javax.crypto,\n    Packages.java.util\n);\nwith(javaImport) {\n    function decode(content) {\n        var ivEncData = Base64.getDecoder().decode(String(content));\n        var key = SecretKeySpec(String(\"242ccb8230d709e1\").getBytes(), \"AES\");\n        var iv = IvParameterSpec(Arrays.copyOfRange(ivEncData, 0, 16));\n        var chipher = Cipher.getInstance(\"AES/CBC/PKCS5Padding\");\n        chipher.init(2, key, iv);\n        return String(chipher.doFinal(Arrays.copyOfRange(ivEncData, 16, ivEncData.length)));\n    }\n}\n\n\nsign_key='d3dGiJc651gSQ8w1'\n\nparams={'id':String(java.get('bid')),'chapterId':String(baseUrl.split(\"/\").pop())}\n\nvar urlEncode = function (param, key, encode) {  \n  if(param==null) return '';  \n  var paramStr = '';  \n  var t = typeof (param);  \n  if (t == 'string' || t == 'number' || t == 'boolean') {  \n    paramStr += '&' + key + '=' + ((encode==null||encode) ? encodeURIComponent(param) : param);  \n  } else {  \n    for (var i in param) {  \n      var k = key == null ? i : key + (param instanceof Array ? '[' + i + ']' : '.' + i);  \n      paramStr += urlEncode(param[i], k, encode);  \n    }\n  }\n  return paramStr;\n};\n\nparamSign=String(java.md5Encode(Object.keys(params).sort().reduce((pre,n)=>pre+n+'='+params[n],'')+sign_key))\nparams['sign']=paramSign\nurl=\"https://api-ks.wtzw.com/api/v1/chapter/content?\"+urlEncode(params)\ndecode(JSON.parse(java.ajax(url+','+java.get(\"headers\"))).data.content)\n\n"
         },
-        "loginJs": "",
         "tag": "七猫小说"
     },
     {
@@ -7428,6 +7428,7 @@
             "imageStyle": "0"
         },
         "key": "http://www.pksge.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.tutui",
             "name": "tag.a.1@text",
@@ -7453,7 +7454,6 @@
             "content": "id.booktext@html##如果觉得.*|百度搜索.*首发看最新章节|新阅读网址.*",
             "imageStyle": "0"
         },
-        "loginJs": "",
         "tag": "平凡文学"
     },
     {
@@ -7516,6 +7516,7 @@
             "replaceRegex": "##一秒记住.*供精彩阅读。|7017k"
         },
         "key": "http://download.maoyankanshu.la",
+        "loginJs": "//打印字符串\nfunction login(t){\n\t\tif(t==undefined)return;\n\t\tjava.toast(t);\n\t\tjava.log(t);\n\t}\ngetv=()=>{\n\ttry{\n\t\t$=JSON.parse(source.getVariable());\n\t}catch(err){$=null}\n\treturn $\n}\nsetv=(json)=>source.setVariable(JSON.stringify(json));\nyn=yn=>yn?\"启用\":\"禁用\";\n\n\n\nlook=()=>{\n\tt = \"【查看当前设置】\"+\n\t\"\\n\\t<搜索设置>\\n\\t\\t\\t\\t显示最新章节：\"+yn($.a.a)+\n\t\"\\n\\t\\t\\t\\t截断列表：\"+yn($.a.b)+\n\t\"\\n\\t\\t\\t\\t截断规则：只在前\"+$.a.c+\"加载\"+\n\n\t\"\\n\\t<发现设置>\\n\\t\\t\\t\\t显示最新章节：\"+yn($.b)\n\treturn login(t)\n}\n\n\n\n\n\n//选择序号\n$$=(type,name)=>{\n\t\ti=parseInt(result.截断数量)||3;\nif(i!=$.a.c&&i>-1){\n\t\tlogin('【目录截断数量有变化】\\n\\t\\t'+$.a.c+'=>'+i)\n\t\t$.a.c=i;\n\t}\n\t\ti=eval('$.'+type);\n\nlogin('【'+name+'】设置\\n\\t\\t'+yn(i)+'=>'+yn(!i));\n\t\teval('$.'+type+'='+!i);\n\t\treturn setv($);\n\t}\n\n\n\n\n//初始化\ngetv();\nif(!$||/^\\s*$/.test($)){\n$ = {\n//搜索\na:{\n\ta:0,//是否显示最新章节\n\tb:1,//是否截断列表\n\tc:3//截断数量\n\t},\n\n//发现\nb:0,//是否显示最新章节\n}\nlogin('初始化: '+JSON.stringify($))\nsetv($);\n}",
         "searchRule": {
             "bookList": "$.data\n@js:\neval(String(source.loginUrl));getv();\nmat = baseUrl.match(/search/);\nu = baseUrl.replace(/\\/(search|module|novel).*/,'/novel/')\n\nfor(i in result){\n\t\t$$ = result[i]\n\t\t$$.bookUrl = u+$$.novelId\n\ntry{\n\t\tif(  (mat&&$.a.a) || (!mat&&$.b)  ){\n\t\t\t\tx = 1\n\t\tif(  mat&&$.a.a && $.a.b  ){//搜索截断\n\t\t\t\tx = i<$.a.c?1:0\n\t\t\t}\n\n\t\tif(x){\n\t\t\t\tresult[i] = JSON.parse(java.ajax($$.bookUrl)).data\n\t\t\t\tresult[i].bookUrl = u+$$.novelId\n\t\t\t\tresult[i] = JSON.stringify(result[i])\n\t\t\t}\n\t\t}\n\t}\ncatch(err){}\n\t}\nresult",
             "name": "$.novelName",
@@ -7558,7 +7559,6 @@
             "content": "$.content",
             "replaceRegex": "##一秒记住.*供精彩阅读。|7017k"
         },
-        "loginJs": "//打印字符串\nfunction login(t){\n\t\tif(t==undefined)return;\n\t\tjava.toast(t);\n\t\tjava.log(t);\n\t}\ngetv=()=>{\n\ttry{\n\t\t$=JSON.parse(source.getVariable());\n\t}catch(err){$=null}\n\treturn $\n}\nsetv=(json)=>source.setVariable(JSON.stringify(json));\nyn=yn=>yn?\"启用\":\"禁用\";\n\n\n\nlook=()=>{\n\tt = \"【查看当前设置】\"+\n\t\"\\n\\t<搜索设置>\\n\\t\\t\\t\\t显示最新章节：\"+yn($.a.a)+\n\t\"\\n\\t\\t\\t\\t截断列表：\"+yn($.a.b)+\n\t\"\\n\\t\\t\\t\\t截断规则：只在前\"+$.a.c+\"加载\"+\n\n\t\"\\n\\t<发现设置>\\n\\t\\t\\t\\t显示最新章节：\"+yn($.b)\n\treturn login(t)\n}\n\n\n\n\n\n//选择序号\n$$=(type,name)=>{\n\t\ti=parseInt(result.截断数量)||3;\nif(i!=$.a.c&&i>-1){\n\t\tlogin('【目录截断数量有变化】\\n\\t\\t'+$.a.c+'=>'+i)\n\t\t$.a.c=i;\n\t}\n\t\ti=eval('$.'+type);\n\nlogin('【'+name+'】设置\\n\\t\\t'+yn(i)+'=>'+yn(!i));\n\t\teval('$.'+type+'='+!i);\n\t\treturn setv($);\n\t}\n\n\n\n\n//初始化\ngetv();\nif(!$||/^\\s*$/.test($)){\n$ = {\n//搜索\na:{\n\ta:0,//是否显示最新章节\n\tb:1,//是否截断列表\n\tc:3//截断数量\n\t},\n\n//发现\nb:0,//是否显示最新章节\n}\nlogin('初始化: '+JSON.stringify($))\nsetv($);\n}",
         "tag": "猫眼看书"
     },
     {
@@ -7611,6 +7611,7 @@
             "imageStyle": "0"
         },
         "key": "http://www.txtshuku.org",
+        "loginJs": "",
         "searchRule": {
             "bookList": "id.sitembox@tag.dl",
             "name": "tag.a.1@text",
@@ -7640,7 +7641,6 @@
             "replaceRegex": "##感谢.*打赏.*|\\【看书福利.*|\\（未完待续\\）|无弹窗.*|\\【加入书签.*",
             "imageStyle": "0"
         },
-        "loginJs": "",
         "tag": "溜达小说"
     },
     {
@@ -7702,6 +7702,7 @@
             "replaceRegex": "##^([\\s\\S]{1,256}$|\\W{0,9}(?:@font-face|此章节正在|字数填充)[\\s\\S]+$|\\h+第\\w+章\\h?\\w+\\n)|\\n\\h+(?=[^\\s“”\"＂]{0,12}”\\n)|\\n\\h+为您提供大神(?:.+\\n){3}(?<=最新章节！\\n)\\h+|(?<=\\n)\\W+(?:[Pp][Ss][：:]|分割线\\b|题外话\\b|作者的话\\b).+(?:\\n.+){0,5}$|[\\n\\(，、·]\\W*$|(?mi)^\\h+(?:谷\\w$|7017K$|章节报错$|《\\b[\\w，：]{1,19}\\b》$|[A-Z\\d]{3,15}\\u002e[A-Z]{2,4}$|[^\\n]{3,27}免费阅读[：，！\\.]+$|『』|您可以在百度里|百度搜索\\w*@|下载后请在24小时|有梯子的书友加电报|想和更多志同道合的人一起聊《|新书期间|\\w{0,6}[，！]?求(?:月票|推荐|收藏)|\\W?[想最网]\\w{0,5}最新[地章][址节]|点此章节报错|网页版章节|网为你提供|请记住本书首发|本书版权归|看书福利关注|交流好书关注|(?:天才)?一秒记住|最快更新|无弹窗|新笔趣阁|微信关注|纯文字在线|请退出转码|中文域名|(?:首发|记住|当前|新阅读)[网網][址站]|注册本站|天才本站|手机[站版][全更]新|\\W{0,4}感谢书友|为您提供大神\\w+的《|看?《\\S{1,19}》(?:最快更新|章节将持续)|\\W?\\d+TXT)[^\\n]*(?:\\n|$)|(?<=[。；！？—…～][”）】]?)[1-9]\\d?$|(?:『→網|\\b新为你提供最快的\\w+更新|\\b最新网址：).*$|\\b\\n\\s+(?=[，、：；]|[！？]{1,6}\\b|\\w{0,9}[》）】])|(?<=[，、])\\s+|(?<=\\w：)\\s+(?=[“‘「『])|(?<=[！？])[！？]+(?=[！？])|(?<=[。：；！？…～~]|——)[，、。]+|[，、]+(?=[，、。：；！？…～~]|——)|(?<=[（【]|[\\n：]\\h{0,4}[“‘「『])(?:[。！？…～~]|\\u002e{3,}|·{3,})\\b|(?<=\\d)\\h+(?=[年月日期])|([，、。：；]|\\.{3}|·{3})(?=\\1)|([…—～~※])(?=\\2{2})"
         },
         "key": "https://api.jiaston.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "$..data[*]",
             "name": "$.Name",
@@ -7742,7 +7743,6 @@
             "content": "$.data[?(@.hasContent==1)].content",
             "replaceRegex": "##^([\\s\\S]{1,256}$|\\W{0,9}(?:@font-face|此章节正在|字数填充)[\\s\\S]+$|\\h+第\\w+章\\h?\\w+\\n)|\\n\\h+(?=[^\\s“”\"＂]{0,12}”\\n)|\\n\\h+为您提供大神(?:.+\\n){3}(?<=最新章节！\\n)\\h+|(?<=\\n)\\W+(?:[Pp][Ss][：:]|分割线\\b|题外话\\b|作者的话\\b).+(?:\\n.+){0,5}$|[\\n\\(，、·]\\W*$|(?mi)^\\h+(?:谷\\w$|7017K$|章节报错$|《\\b[\\w，：]{1,19}\\b》$|[A-Z\\d]{3,15}\\u002e[A-Z]{2,4}$|[^\\n]{3,27}免费阅读[：，！\\.]+$|『』|您可以在百度里|百度搜索\\w*@|下载后请在24小时|有梯子的书友加电报|想和更多志同道合的人一起聊《|新书期间|\\w{0,6}[，！]?求(?:月票|推荐|收藏)|\\W?[想最网]\\w{0,5}最新[地章][址节]|点此章节报错|网页版章节|网为你提供|请记住本书首发|本书版权归|看书福利关注|交流好书关注|(?:天才)?一秒记住|最快更新|无弹窗|新笔趣阁|微信关注|纯文字在线|请退出转码|中文域名|(?:首发|记住|当前|新阅读)[网網][址站]|注册本站|天才本站|手机[站版][全更]新|\\W{0,4}感谢书友|为您提供大神\\w+的《|看?《\\S{1,19}》(?:最快更新|章节将持续)|\\W?\\d+TXT)[^\\n]*(?:\\n|$)|(?<=[。；！？—…～][”）】]?)[1-9]\\d?$|(?:『→網|\\b新为你提供最快的\\w+更新|\\b最新网址：).*$|\\b\\n\\s+(?=[，、：；]|[！？]{1,6}\\b|\\w{0,9}[》）】])|(?<=[，、])\\s+|(?<=\\w：)\\s+(?=[“‘「『])|(?<=[！？])[！？]+(?=[！？])|(?<=[。：；！？…～~]|——)[，、。]+|[，、]+(?=[，、。：；！？…～~]|——)|(?<=[（【]|[\\n：]\\h{0,4}[“‘「『])(?:[。！？…～~]|\\u002e{3,}|·{3,})\\b|(?<=\\d)\\h+(?=[年月日期])|([，、。：；]|\\.{3}|·{3})(?=\\1)|([…—～~※])(?=\\2{2})"
         },
-        "loginJs": "",
         "tag": "快读小说"
     },
     {
@@ -7798,6 +7798,7 @@
             "content": "<js>\nvar javaImport = new JavaImporter();\njavaImport.importPackage(\n    Packages.java.lang,\n    Packages.javax.crypto.spec,\n    Packages.javax.crypto,\n    Packages.android.util\n);\n\nwith(javaImport){\n  function decode(word){\n      let key=SecretKeySpec(java.base64DecodeToByteArray(\"EP99Mjk5Bc5jInLnKfUgRaOo0oZmUANFRDmyf05uTx8=\"),\"AES\");\n      let iv=IvParameterSpec(java.base64DecodeToByteArray(\"AAAAAAAAAAAAAAAAAAAAAA==\"));\n      let chipher=Cipher.getInstance(\"AES/CBC/PKCS5Padding\");\n      let bytes=Base64.decode(String(word).getBytes(),2);\n      chipher.init(2,key,iv);\n      return String(chipher.doFinal(bytes));\n    }\n}\ndecode(result)\n</js>\n$.data.chapter_info.txt_content"
         },
         "key": "https://app.duread8.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "<js>\nvar javaImport = new JavaImporter();\njavaImport.importPackage(\n    Packages.java.lang,\n    Packages.javax.crypto.spec,\n    Packages.javax.crypto,\n    Packages.android.util\n);\n\nwith(javaImport){\n  function decode(word){\n      let key=SecretKeySpec(java.base64DecodeToByteArray(\"EP99Mjk5Bc5jInLnKfUgRaOo0oZmUANFRDmyf05uTx8=\"),\"AES\");\n      let iv=IvParameterSpec(java.base64DecodeToByteArray(\"AAAAAAAAAAAAAAAAAAAAAA==\"));\n      let chipher=Cipher.getInstance(\"AES/CBC/PKCS5Padding\");\n      let bytes=Base64.decode(String(word).getBytes(),2);\n      chipher.init(2,key,iv);\n      return String(chipher.doFinal(bytes));\n    }\n}\n\nresponse=decode(result)\n// 打印解密结果\njava.log(JSON.stringify(JSON.parse(response)))\nresponse\n</js>\n$.data.book_list",
             "name": "$.book_name@put:{bid:book_id}",
@@ -7832,7 +7833,6 @@
         "contentRule": {
             "content": "<js>\nvar javaImport = new JavaImporter();\njavaImport.importPackage(\n    Packages.java.lang,\n    Packages.javax.crypto.spec,\n    Packages.javax.crypto,\n    Packages.android.util\n);\n\nwith(javaImport){\n  function decode(word){\n      let key=SecretKeySpec(java.base64DecodeToByteArray(\"EP99Mjk5Bc5jInLnKfUgRaOo0oZmUANFRDmyf05uTx8=\"),\"AES\");\n      let iv=IvParameterSpec(java.base64DecodeToByteArray(\"AAAAAAAAAAAAAAAAAAAAAA==\"));\n      let chipher=Cipher.getInstance(\"AES/CBC/PKCS5Padding\");\n      let bytes=Base64.decode(String(word).getBytes(),2);\n      chipher.init(2,key,iv);\n      return String(chipher.doFinal(bytes));\n    }\n}\ndecode(result)\n</js>\n$.data.chapter_info.txt_content"
         },
-        "loginJs": "",
         "tag": "独阅读吧"
     },
     {
@@ -7879,6 +7879,7 @@
             "content": "$..content"
         },
         "key": "http://api.midukanshu.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "$.data.*",
             "name": "$.title",
@@ -7905,7 +7906,6 @@
         "contentRule": {
             "content": "$..content"
         },
-        "loginJs": "",
         "tag": "米读看书"
     },
     {
@@ -8059,6 +8059,7 @@
             "imageStyle": "FULL"
         },
         "key": "https://souxs.pigqq.com##目录分卷",
+        "loginJs": "",
         "searchRule": {
             "bookList": "$.data",
             "name": "$.Name",
@@ -8103,7 +8104,6 @@
             "replaceRegex": "##@@|：。：",
             "imageStyle": "FULL"
         },
-        "loginJs": "",
         "tag": "快搜小说"
     },
     {
@@ -8156,6 +8156,7 @@
             "content": "$.data[0].content"
         },
         "key": "https://ggs.manmeng168.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "$.data.novel_list",
             "name": "$.name@put:{id:id,name:name,author:author}",
@@ -8187,7 +8188,6 @@
         "contentRule": {
             "content": "$.data[0].content"
         },
-        "loginJs": "",
         "tag": "⭐ 番薯小说"
     },
     {
@@ -8249,6 +8249,7 @@
             "replaceRegex": "##最新网址."
         },
         "key": "https://xxzs.app",
+        "loginJs": "",
         "searchRule": {
             "bookList": "$.data[*]&&$..lists[*]",
             "name": "$.name##\\（.*",
@@ -8290,7 +8291,6 @@
             "content": "$..content@js:java.aesBase64DecodeToString(result,\"Pxga!h*e4@T8xfOm\",\"AES/CBC/PKCS5Padding\",\"E&z!EHGLd$fli*8R\")",
             "replaceRegex": "##最新网址."
         },
-        "loginJs": "",
         "tag": "小小追书"
     },
     {
@@ -8520,6 +8520,7 @@
             "imageStyle": "0"
         },
         "key": "https://m.jjwxc.net/##分类标签",
+        "loginJs": "http://m.jjwxc.net/",
         "searchRule": {
             "bookList": "@css:tbody tr:lt(5)",
             "name": "tag.a.1@text",
@@ -8558,7 +8559,6 @@
             "content": "class.b module@tag.li.0@textNodes&&class.b module@tag.li.1@textNodes##网友：|评分：|.*分\\｜.{4}",
             "imageStyle": "0"
         },
-        "loginJs": "http://m.jjwxc.net/",
         "tag": "🌿晋江分类"
     },
     {
@@ -8617,6 +8617,7 @@
             "replaceRegex": "##交流好书.*|关注.*"
         },
         "key": "https://cn.ttkan.co/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.novel_cell",
             "name": "tag.ul@tag.li.0@tag.a@text",
@@ -8652,7 +8653,6 @@
             "content": "class.content@tag.p@text##\\(.*|\\)",
             "replaceRegex": "##交流好书.*|关注.*"
         },
-        "loginJs": "",
         "tag": "天天小说"
     },
     {
@@ -8719,6 +8719,7 @@
             "imageStyle": ""
         },
         "key": "https://m.75zw.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".list li",
             "name": "a.1@text",
@@ -8764,7 +8765,6 @@
             "replaceRegex": "##牺如.*牺如|汜减.*汜。|牺如.*牺如。|芈何.*芈。|汜减.*汜|芈何.*芈|\\s*喜欢.*最快。\\s*|本章未完.*|\\s*.+7天免广告阅.+\\s*|\\s*.*点击下一页.*\\s*|免费阅读.|本站域名.|\\s*.*截图二维码.*\\s*|\\s*.*下载本站.*\\s*|\\s*<img.*\\s*",
             "imageStyle": ""
         },
-        "loginJs": "",
         "tag": "🎉 起舞中文"
     },
     {
@@ -8822,6 +8822,7 @@
             "replaceRegex": "##奇快文学.*|wWw.qikuaiwx.Com|m.qikuaiwx.cOm"
         },
         "key": "https://www.qikuaiwx.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".novelslist2 li!0",
             "name": ".s2@text",
@@ -8859,7 +8860,6 @@
             "content": "#content@textNodes",
             "replaceRegex": "##奇快文学.*|wWw.qikuaiwx.Com|m.qikuaiwx.cOm"
         },
-        "loginJs": "",
         "tag": "🎉 奇快文学"
     },
     {
@@ -9108,6 +9108,7 @@
             "content": "$..content@js:java.aesBase64DecodeToString(result,\"Pxga!h*e4@T8xfOm\",\"AES/CBC/PKCS5Padding\",\"E&z!EHGLd$fli*8R\")"
         },
         "key": "https://s.xcfcch.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "$.data[*]&&$..lists[*]",
             "name": "name",
@@ -9136,7 +9137,6 @@
         "contentRule": {
             "content": "$..content@js:java.aesBase64DecodeToString(result,\"Pxga!h*e4@T8xfOm\",\"AES/CBC/PKCS5Padding\",\"E&z!EHGLd$fli*8R\")"
         },
-        "loginJs": "",
         "tag": "值得阅读"
     },
     {
@@ -9273,6 +9273,7 @@
             "replaceRegex": "##请记住本书首发.*"
         },
         "key": "http://www.nbw.la",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.list-group-item!0",
             "name": "tag.a.0@text",
@@ -9300,7 +9301,6 @@
             "content": "id.txtContent@html",
             "replaceRegex": "##请记住本书首发.*"
         },
-        "loginJs": "",
         "tag": "NB中文网"
     },
     {
@@ -9368,6 +9368,7 @@
             "sourceRegex": ""
         },
         "key": "https://search.zongheng.com",
+        "loginJs": "https://passport.zongheng.com/waplogin.do",
         "searchRule": {
             "bookList": "<js>\nvar keyword = baseUrl.match(/keyword=([^=&]+)/)[1];\n\nvar searchBooks = JSON.parse(\n  String(\n    java.ajax(\n      'https://m.zongheng.com/h5/ajax/search?h5=1&pageNum=1&field=all&pageCount=5&keywords=' +\n        keyword\n    )\n  )\n).searchlist.searchBooks;\n\nvar J = org.jsoup.Jsoup.parse(String(result));\n\nvar searchResults = J.select('.search-result-list').toArray();\n\nsearchBooks.map(o => {\n  return {\n    id: o.bookId,\n    name: o.bookName,\n    author: o.authorName,\n    intro: o.description,\n    kind: [\n      String(\n        J.select('.bookinfo a')\n          .eq(1)\n          .text()\n      ),\n      o.serialStatus == 0 ? '连载' : '完结'\n      \n    ].join(','),\n    latest:\n      o.updteChapterName + ' • ' +\n      new Date(o.updateTime).toISOString().replace(/T.*/, ''),\n    cover: 'http://static.zongheng.com/upload' + o.coverUrl,\n    wordCount: String(\n      J.select('.bookinfo span')\n        .eq(1)\n        .text()\n    ),\n    url:\n      'http://book.zongheng.com/book/' +\n      o.bookId + '.html'\n  };\n});\n</js>",
             "name": "name",
@@ -9414,7 +9415,6 @@
             "webJs": "",
             "sourceRegex": ""
         },
-        "loginJs": "https://passport.zongheng.com/waplogin.do",
         "tag": "纵横中文"
     },
     {
@@ -9484,6 +9484,7 @@
             "imageStyle": "0"
         },
         "key": "http://du11du.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "#novel-list!1@li!0",
             "name": "a.0@text",
@@ -9532,7 +9533,6 @@
             "replaceRegex": "##.*记住网址.*|一秒记住.*|.求收藏.|手机站.*",
             "imageStyle": "0"
         },
-        "loginJs": "",
         "tag": "🎉 读一读网"
     },
     {
@@ -9580,6 +9580,7 @@
             "content": "id.chapter_content@html"
         },
         "key": "https://www.22ff.org",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.neirong@tag.ul!0",
             "name": "tag.a.0@text",
@@ -9604,7 +9605,6 @@
         "contentRule": {
             "content": "id.chapter_content@html"
         },
-        "loginJs": "",
         "tag": "爱 书 网"
     },
     {
@@ -9652,6 +9652,7 @@
             "content": "id.txtContent@textNodes"
         },
         "key": "http://duyidu.net",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.list-group-item!0",
             "name": "class.col-xs-3@tag.a.0@text",
@@ -9676,7 +9677,6 @@
         "contentRule": {
             "content": "id.txtContent@textNodes"
         },
-        "loginJs": "",
         "tag": "读一读网"
     },
     {
@@ -9728,6 +9728,7 @@
             "content": "class.noveContent@html"
         },
         "key": "https://b.faloo.com",
+        "loginJs": "https://u.faloo.com/regist/Login.aspx",
         "searchRule": {
             "bookList": "class.TwoBox02_02",
             "name": "class.TwoBox02_08@tag.a.0@text",
@@ -9759,7 +9760,6 @@
         "contentRule": {
             "content": "class.noveContent@html"
         },
-        "loginJs": "https://u.faloo.com/regist/Login.aspx",
         "tag": "飞卢小说💰"
     },
     {
@@ -9911,6 +9911,7 @@
             "replaceRegex": "##.*章节未完.*|阅读.*最新章节.*|\\-->"
         },
         "key": "https://wap.778buy.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".cover p",
             "name": "a.1@text##章节.*|免费.*",
@@ -9943,7 +9944,6 @@
             "nextContentUrl": "text.下一页@href##$##,{'webView': true}",
             "replaceRegex": "##.*章节未完.*|阅读.*最新章节.*|\\-->"
         },
-        "loginJs": "",
         "tag": "💥 燃文书库"
     },
     {
@@ -9993,6 +9993,7 @@
             "content": "id.content@html##一秒记住.*无弹窗免费阅读！|笔趣阁.*最新章节！|笔趣阁.*！"
         },
         "key": "https://www.xbiquge.so#",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.novelslistss@tag.li",
             "name": "class.s2@tag.a@text",
@@ -10019,7 +10020,6 @@
         "contentRule": {
             "content": "id.content@html##一秒记住.*无弹窗免费阅读！|笔趣阁.*最新章节！|笔趣阁.*！"
         },
-        "loginJs": "",
         "tag": "新笔趣阁"
     },
     {
@@ -10335,6 +10335,7 @@
             "content": "id.bookPartResourceUrl@value@js:\nresult = String(java.ajax(result)).replace(/(callback.+?:')|('\\}\\))/g,\"\")"
         },
         "key": "https://www.tadu.com##发现",
+        "loginJs": "https://www.tadu.com/v5/toLogin",
         "searchRule": {
             "bookList": "class.bookList@li",
             "name": "class.bookNm@text",
@@ -10375,7 +10376,6 @@
         "contentRule": {
             "content": "id.bookPartResourceUrl@value@js:\nresult = String(java.ajax(result)).replace(/(callback.+?:')|('\\}\\))/g,\"\")"
         },
-        "loginJs": "https://www.tadu.com/v5/toLogin",
         "tag": "塔读文学"
     },
     {
@@ -10869,6 +10869,7 @@
             "content": "$..content@js:java.aesBase64DecodeToString(result,\"Pxga!h*e4@T8xfOm\",\"AES/CBC/PKCS5Padding\",\"E&z!EHGLd$fli*8R\")"
         },
         "key": "https://s.xcfcch.com#发现",
+        "loginJs": "",
         "searchRule": {
             "bookList": "$.data[*]&&$..lists[*]",
             "name": "name",
@@ -10900,7 +10901,6 @@
         "contentRule": {
             "content": "$..content@js:java.aesBase64DecodeToString(result,\"Pxga!h*e4@T8xfOm\",\"AES/CBC/PKCS5Padding\",\"E&z!EHGLd$fli*8R\")"
         },
-        "loginJs": "",
         "tag": "西宸翡翠"
     },
     {
@@ -10952,6 +10952,7 @@
             "imageStyle": "0"
         },
         "key": "https://www.xuanyzw.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "#sitebox dl",
             "name": "a.1@text",
@@ -10983,7 +10984,6 @@
             "replaceRegex": "##随机推荐.*|.*精华书阁.*|为您提供.*好书签.|.*免费阅读.|.*最快更新.*|\\(本章未完.*\\)",
             "imageStyle": "0"
         },
-        "loginJs": "",
         "tag": "📦 玄幻阁网"
     },
     {
@@ -11138,6 +11138,7 @@
             "replaceRegex": "##最新网址.*"
         },
         "key": "https://www.ixuanshu.org",
+        "loginJs": "",
         "searchRule": {
             "bookList": "tbody tr!0",
             "name": "td.0@text",
@@ -11173,7 +11174,6 @@
             "content": "#content1@html",
             "replaceRegex": "##最新网址.*"
         },
-        "loginJs": "",
         "tag": "选书网"
     },
     {
@@ -11314,6 +11314,7 @@
             "imageStyle": "0"
         },
         "key": "https://quapp.shenbabao.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "$..data[*]",
             "name": "$.Name@put:{a:$.Id}",
@@ -11335,7 +11336,6 @@
             "content": "$..content",
             "imageStyle": "0"
         },
-        "loginJs": "",
         "tag": "趣app"
     },
     {
@@ -11395,6 +11395,7 @@
             "nextContentUrl": ""
         },
         "key": "https://tongrenquan.org",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".bk",
             "name": "h3@text##\\(\\S+",
@@ -11433,7 +11434,6 @@
             "content": ".read_chapterDetail@html",
             "nextContentUrl": ""
         },
-        "loginJs": "",
         "tag": "📦 同人圈网"
     },
     {
@@ -11493,6 +11493,7 @@
             "replaceRegex": "##^[^\\n]{0,19}[\\u4e00-\\u9fa5]\\n|^正在更新中，请稍等.+|^[^\\n]*求月票[^\\n]*\\n"
         },
         "key": "https://kuaiapi.jiaston.com/##发现",
+        "loginJs": "",
         "searchRule": {
             "bookList": "$.data[:5]",
             "name": "Name",
@@ -11531,7 +11532,6 @@
             "content": "$.data.content@js:result.toUpperCase()",
             "replaceRegex": "##^[^\\n]{0,19}[\\u4e00-\\u9fa5]\\n|^正在更新中，请稍等.+|^[^\\n]*求月票[^\\n]*\\n"
         },
-        "loginJs": "",
         "tag": "嘉善潼南"
     },
     {
@@ -11575,6 +11575,7 @@
             "imageStyle": "0"
         },
         "key": "https://www.jinyongbook.com/",
+        "loginJs": "",
         "searchRule": {},
         "exploreRule": {
             "bookList": "class.shuming@tag.li",
@@ -11595,7 +11596,6 @@
             "content": "class.wp-block-table@html",
             "imageStyle": "0"
         },
-        "loginJs": "",
         "tag": "金庸书库"
     },
     {
@@ -11657,6 +11657,7 @@
             "imageStyle": "0"
         },
         "key": "http://www.powanjuan.cc",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".clearfix li",
             "name": "a.1@text##\\(.*\\)",
@@ -11698,7 +11699,6 @@
             "content": "#mycontent@p@text",
             "imageStyle": "0"
         },
-        "loginJs": "",
         "tag": "📦 破万卷网"
     },
     {
@@ -11832,6 +11832,7 @@
             "replaceRegex": "##51格格党聊天群671143694"
         },
         "key": "https://m.51ggd.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".waps_one",
             "name": "a.0@text",
@@ -11871,7 +11872,6 @@
             "nextContentUrl": "text.下一章@href",
             "replaceRegex": "##51格格党聊天群671143694"
         },
-        "loginJs": "",
         "tag": "📦 格格党网"
     },
     {
@@ -11920,6 +11920,7 @@
             "content": "id.content.0@html"
         },
         "key": "https://m.siluke.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.hot_sale",
             "name": "class.title.0@text",
@@ -11945,7 +11946,6 @@
         "contentRule": {
             "content": "id.content.0@html"
         },
-        "loginJs": "",
         "tag": "思路客 - 手机版"
     },
     {
@@ -12003,6 +12003,7 @@
             "replaceRegex": "##一秒记住.*免费阅读.|[\\(（]本章完[\\)）]|\\s*请退出转码.*最新章节。\\s*|ABC小说.*|\\s*网页版章节.*最新内容\\s*"
         },
         "key": "https://www.xyb3.net",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".hot_sale",
             "name": "p.0@text",
@@ -12040,7 +12041,6 @@
             "sourceRegex": "",
             "replaceRegex": "##一秒记住.*免费阅读.|[\\(（]本章完[\\)）]|\\s*请退出转码.*最新章节。\\s*|ABC小说.*|\\s*网页版章节.*最新内容\\s*"
         },
-        "loginJs": "",
         "tag": "📦 ABC小说"
     },
     {
@@ -12189,6 +12189,7 @@
             "content": "#htmlContent@html"
         },
         "key": "http://www.ibiquw.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".toplist li",
             "name": ".s1@text",
@@ -12226,7 +12227,6 @@
         "contentRule": {
             "content": "#htmlContent@html"
         },
-        "loginJs": "",
         "tag": "📦 必去小说"
     },
     {
@@ -12449,6 +12449,7 @@
             "replaceRegex": ""
         },
         "key": "https://www.hsybook.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".media",
             "name": "h4@text",
@@ -12489,7 +12490,6 @@
             "nextContentUrl": "text.下一页@href",
             "replaceRegex": ""
         },
-        "loginJs": "",
         "tag": "💥 何所忆网"
     },
     {
@@ -12629,6 +12629,7 @@
             "content": "id.content.0@textNodes##(https:\\/\\/.+)|(请记住本书.+)"
         },
         "key": "https://www.ishuquge.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.bookbox",
             "name": "class.bookname.0@tag.a.0@text",
@@ -12655,7 +12656,6 @@
         "contentRule": {
             "content": "id.content.0@textNodes##(https:\\/\\/.+)|(请记住本书.+)"
         },
-        "loginJs": "",
         "tag": "书趣阁"
     },
     {
@@ -12705,6 +12705,7 @@
             "content": "id.content@html##请记住本书首发域名：|.net。|顶点小说手机版阅读网址：|最新网址：www.mayiwxw.com"
         },
         "key": "https://www.mayiwxw.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tag.tr!0",
             "name": "tag.td.0@tag.a@text",
@@ -12731,7 +12732,6 @@
         "contentRule": {
             "content": "id.content@html##请记住本书首发域名：|.net。|顶点小说手机版阅读网址：|最新网址：www.mayiwxw.com"
         },
-        "loginJs": "",
         "tag": "蚂蚁文学"
     },
     {
@@ -12855,6 +12855,7 @@
             "imageStyle": "0"
         },
         "key": "https://www.56shuku.la",
+        "loginJs": "",
         "searchRule": {
             "bookList": "#articlelist li!0",
             "name": "a.0@text",
@@ -12894,7 +12895,6 @@
             "replaceRegex": "##本书由.*转载.",
             "imageStyle": "0"
         },
-        "loginJs": "",
         "tag": "五六书库"
     },
     {
@@ -13131,6 +13131,7 @@
             "replaceRegex": "##你是天才，一秒记住.*|您可以在.*最新章节！"
         },
         "key": "https://www.hgq26.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".cover p",
             "name": "a.1@text",
@@ -13173,7 +13174,6 @@
             "content": "#content@html",
             "replaceRegex": "##你是天才，一秒记住.*|您可以在.*最新章节！"
         },
-        "loginJs": "",
         "tag": "红甘泉26"
     },
     {
@@ -13230,6 +13230,7 @@
             "imageStyle": "0"
         },
         "key": "https://www.aixiaxs.net",
+        "loginJs": "",
         "searchRule": {
             "bookList": "tbody tr!0",
             "name": "td.0@text",
@@ -13267,7 +13268,6 @@
             "content": "#content@textNodes",
             "imageStyle": "0"
         },
-        "loginJs": "",
         "tag": "📦 爱下书网"
     },
     {
@@ -13329,6 +13329,7 @@
             "imageStyle": "0"
         },
         "key": "https://www.365xs.la",
+        "loginJs": "",
         "searchRule": {
             "bookList": "id.alistbox",
             "name": "class.title.0@tag.a.0@text",
@@ -13367,7 +13368,6 @@
             "content": "id.content.0@tag.p@text",
             "imageStyle": "0"
         },
-        "loginJs": "",
         "tag": "乐文小说"
     },
     {
@@ -13491,6 +13491,7 @@
             "content": "id.content.0@textNodes"
         },
         "key": "https://www.ibiquge.la",
+        "loginJs": "",
         "searchRule": {
             "bookList": "tag.tbody.0@tag.tr.!0",
             "name": "tag.td.0@text",
@@ -13525,7 +13526,6 @@
         "contentRule": {
             "content": "id.content.0@textNodes"
         },
-        "loginJs": "",
         "tag": "香书小说"
     },
     {
@@ -13659,6 +13659,7 @@
             "content": "#zjny@html"
         },
         "key": "https://www.shoujixs.net",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".hot_sale",
             "name": "p.0@text",
@@ -13699,7 +13700,6 @@
         "contentRule": {
             "content": "#zjny@html"
         },
-        "loginJs": "",
         "tag": "💥 手机小说"
     },
     {
@@ -13955,6 +13955,7 @@
             "content": "id.content@html##请记住本书首发域名：|.net。|顶点小说手机版阅读网址：|最新网址：www.mayiwxw.com"
         },
         "key": "https://www.00shu.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tag.tr!0",
             "name": "tag.td.0@tag.a@text",
@@ -13981,7 +13982,6 @@
         "contentRule": {
             "content": "id.content@html##请记住本书首发域名：|.net。|顶点小说手机版阅读网址：|最新网址：www.mayiwxw.com"
         },
-        "loginJs": "",
         "tag": "零零小说"
     },
     {
@@ -14039,6 +14039,7 @@
             "nextContentUrl": ".page a@href"
         },
         "key": "https://www.dubuxiaoshuo.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".table@tbody@tr",
             "name": "a.0@text##《|》",
@@ -14075,7 +14076,6 @@
             "content": "#cont-body@html  ",
             "nextContentUrl": ".page a@href"
         },
-        "loginJs": "",
         "tag": "独步小说"
     },
     {
@@ -14235,6 +14235,7 @@
             "nextContentUrl": ".next@href"
         },
         "key": "https://m.aitbooks.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".search-card",
             "name": "a.0@text##\\-.*|\\_.*|\\s.*",
@@ -14277,7 +14278,6 @@
             "content": "<js>\nurl=\"https:\"+result.match(/initTxt\\(\"([^\"]+)\",\"[^\"]+\"\\)/)[1];\nr=String(java.ajax(url).match(/_txt_call\\(([\\s\\S]+\\})\\)/)[1]);\nvar r = eval('(' + r + ')');\n\t\t\t\tif(r.content!=null){\t\t\t\t\n      var e = r.replace;\n\t\t\t\tfor (var n in e) {\n\t\t\t\t\tvar i = new RegExp(e[n], \"ig\");\n\t\t\t\t\tr.content = r.content.replace(i, n)\n\t\t\t\t}\n\t\t\t\tresult=r.content\n\t\t\t\t\t}else{result=\"章节加载失败，或者内容正在手打中，请【收藏本站】稍访问或者联系管理员更新~\"}\n</js>",
             "nextContentUrl": ".next@href"
         },
-        "loginJs": "",
         "tag": "艾途小说"
     },
     {
@@ -14419,6 +14419,7 @@
             "replaceRegex": "##【.*咪咪阅读.*】"
         },
         "key": "http://www.xqb5.org",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".item",
             "name": "a.1@text",
@@ -14448,7 +14449,6 @@
             "nextContentUrl": "h1@text\n@js:\nvar a=String(result);\nvar a1=a.match(/\\/\\s(\\d+)）/)[1];\nvar list=[];\nvar s=chapter.url;\nvar s1=s.match(/(.+)\\.html/)[1];\nfor(i=2;i<=a1;i++){\n\tlist.push(s1+'_'+i+'.html');\n}\nlist;",
             "replaceRegex": "##【.*咪咪阅读.*】"
         },
-        "loginJs": "",
         "tag": "全本小说"
     },
     {
@@ -14781,6 +14781,7 @@
             "content": "#articlecontent@html"
         },
         "key": "https://www.hongxiuxs.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "tbody tr!0",
             "name": "td.0@text",
@@ -14818,7 +14819,6 @@
         "contentRule": {
             "content": "#articlecontent@html"
         },
-        "loginJs": "",
         "tag": "红袖小说"
     },
     {
@@ -14971,6 +14971,7 @@
             "nextContentUrl": ".shangxia a.2@href"
         },
         "key": "https://www.zhanqunbao.cn",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".txt1 li",
             "name": "span.1@text",
@@ -15004,7 +15005,6 @@
             "content": ".read_content@html",
             "nextContentUrl": ".shangxia a.2@href"
         },
-        "loginJs": "",
         "tag": "📦 山药小说"
     },
     {
@@ -15128,6 +15128,7 @@
             "content": ".content@html"
         },
         "key": "http://www.ffxs8.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".clearfix li",
             "name": "a.1@text##\\(全本\\)|推荐小说\\s|\\(.*",
@@ -15165,7 +15166,6 @@
         "contentRule": {
             "content": ".content@html"
         },
-        "loginJs": "",
         "tag": "📦 饭饭小说"
     },
     {
@@ -15313,6 +15313,7 @@
             "content": "id.content@html##全本小说.*最新章节！|(?i)ps\\b.*"
         },
         "key": "https://www.qb5.tw",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tag.tr!0",
             "name": "tag.a.0@text",
@@ -15349,7 +15350,6 @@
         "contentRule": {
             "content": "id.content@html##全本小说.*最新章节！|(?i)ps\\b.*"
         },
-        "loginJs": "",
         "tag": "全本小说"
     },
     {
@@ -15592,6 +15592,7 @@
             "imageStyle": "0"
         },
         "key": "http://www.trxs.cc",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".bk",
             "name": "a.1@text",
@@ -15632,7 +15633,6 @@
             "content": ".read_chapterDetail@html",
             "imageStyle": "0"
         },
-        "loginJs": "",
         "tag": "📦 同人小说"
     },
     {
@@ -15779,6 +15779,7 @@
             "imageStyle": "0"
         },
         "key": "http://www.ik555.net",
+        "loginJs": "",
         "searchRule": {
             "bookList": "tbody tr!0",
             "name": "td.0@text",
@@ -15818,7 +15819,6 @@
             "replaceRegex": "##.*艾克小说网.*|看书请到www.ik258.com|请记住本站网址www.ik258.com|推荐各位书友阅读.*\\)",
             "imageStyle": "0"
         },
-        "loginJs": "",
         "tag": "📦 艾克小说"
     },
     {
@@ -16060,6 +16060,7 @@
             "imageStyle": "0"
         },
         "key": "http://www.imayitxt.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "tbody tr!0",
             "name": "a.1@text##全文.*",
@@ -16095,7 +16096,6 @@
             "replaceRegex": "##一秒记住.*|免费小说.*|.本章完.|正在手打中.*|.*蚂蚁阅读.*",
             "imageStyle": "0"
         },
-        "loginJs": "",
         "tag": "蚂蚁阅读"
     },
     {
@@ -16151,6 +16151,7 @@
             "imageStyle": "0"
         },
         "key": "https://www.80wx.la",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".storelistbt5",
             "name": "a.1@text##\\《|\\》.*",
@@ -16187,7 +16188,6 @@
             "replaceRegex": "##求书网.*",
             "imageStyle": "0"
         },
-        "loginJs": "",
         "tag": "📦 八零小说"
     },
     {
@@ -16240,6 +16240,7 @@
             "imageStyle": "0"
         },
         "key": "http://eyagu.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".book_item",
             "name": "a.1@text",
@@ -16272,7 +16273,6 @@
             "content": "#c@html",
             "imageStyle": "0"
         },
-        "loginJs": "",
         "tag": "雅谷中文"
     },
     {
@@ -16330,6 +16330,7 @@
             "replaceRegex": "##千千小说.*"
         },
         "key": "https://www.qqxs.la",
+        "loginJs": "",
         "searchRule": {
             "bookList": "tbody tr!0",
             "name": "td.0@text",
@@ -16368,7 +16369,6 @@
             "content": "#htmlContent@html",
             "replaceRegex": "##千千小说.*"
         },
-        "loginJs": "",
         "tag": "📦 千千小说"
     },
     {
@@ -16490,6 +16490,7 @@
             "replaceRegex": "##m.23SK.com"
         },
         "key": "https://m.23sk.net",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".bookbox",
             "name": "a.1@text",
@@ -16531,7 +16532,6 @@
             "sourceRegex": "",
             "replaceRegex": "##m.23SK.com"
         },
-        "loginJs": "",
         "tag": "📦 天籁小说"
     },
     {
@@ -16588,6 +16588,7 @@
             "imageStyle": ""
         },
         "key": "http://www.ikanshuba.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".pt-recomment-cont||.pt-popular-item",
             "name": "a.1@text",
@@ -16621,7 +16622,6 @@
             "replaceRegex": "##笔趣阁.*",
             "imageStyle": ""
         },
-        "loginJs": "",
         "tag": "爱看书吧"
     },
     {
@@ -16672,6 +16672,7 @@
             "content": "#content@p@html"
         },
         "key": "http://www.lewenge.org",
+        "loginJs": "",
         "searchRule": {
             "bookList": "#alistbox",
             "name": "a.1@text",
@@ -16703,7 +16704,6 @@
         "contentRule": {
             "content": "#content@p@html"
         },
-        "loginJs": "",
         "tag": "乐文小说"
     },
     {
@@ -16754,6 +16754,7 @@
             "content": "id.content.0@html##(请退出转码|八一中文).+"
         },
         "key": "https://www.81zw.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.result-item",
             "name": "class.result-game-item-title-link.0@text",
@@ -16781,7 +16782,6 @@
         "contentRule": {
             "content": "id.content.0@html##(请退出转码|八一中文).+"
         },
-        "loginJs": "",
         "tag": "八一中文"
     },
     {
@@ -16835,6 +16835,7 @@
             "replaceRegex": "##.女生文学.*\\)"
         },
         "key": "http://www.wenxuem.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "tbody@tr!0",
             "name": "td.0@text",
@@ -16869,7 +16870,6 @@
             "nextContentUrl": "",
             "replaceRegex": "##.女生文学.*\\)"
         },
-        "loginJs": "",
         "tag": "💠 女生文学"
     },
     {
@@ -16916,6 +16916,7 @@
             "content": "id.C0NTENT@html"
         },
         "key": "https://haitang123.tv",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.SHsectionThree-middle.1@tag.p||class.SHsectionThree-middle.0@tag.p",
             "name": "tag.span.1@tag.a.0@text",
@@ -16942,7 +16943,6 @@
         "contentRule": {
             "content": "id.C0NTENT@html"
         },
-        "loginJs": "",
         "tag": "海棠书屋haitang123.tv"
     },
     {
@@ -17150,6 +17150,7 @@
             "replaceRegex": "##@@.*@@@|正在手打中.*更新！|点击下载本站APP.*免费畅读！|\\+ 加入书签 \\+"
         },
         "key": "https://m.ddxs.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "@js:\npath = 'class.cover.0@tag.p';\nu=java.get('url');\nc=java.getElement(path);\nif (!c.length && result.includes('no-js')) {\ncookie.removeCookie(source.getKey());\nres = java.startBrowserAwait(u,'ver')\njava.setContent(res.body())\njava.getElement(path);\n}",
             "name": "a@text",
@@ -17181,7 +17182,6 @@
             "content": "id.nr@html",
             "replaceRegex": "##@@.*@@@|正在手打中.*更新！|点击下载本站APP.*免费畅读！|\\+ 加入书签 \\+"
         },
-        "loginJs": "",
         "tag": "顶点小说 ddxs - 手机版"
     },
     {
@@ -17320,6 +17320,7 @@
             "content": "id.content.0@textNodes"
         },
         "key": "https://www.sbooktxt.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.result-list",
             "name": "class.result-game-item-title-link.0@tag.span.0@text",
@@ -17347,7 +17348,6 @@
         "contentRule": {
             "content": "id.content.0@textNodes"
         },
-        "loginJs": "",
         "tag": "顶点小说 sbooktxt"
     },
     {
@@ -17531,6 +17531,7 @@
             "content": "#BookText@html"
         },
         "key": "http://www.3yt.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "tbody tr",
             "name": "td.1@text",
@@ -17566,7 +17567,6 @@
         "contentRule": {
             "content": "#BookText@html"
         },
-        "loginJs": "",
         "tag": "📦 若雨中文"
     },
     {
@@ -17621,6 +17621,7 @@
             "replaceRegex": ""
         },
         "key": "https://m.xiaojiaren.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "dl!0\n<js>\nresult.toArray().slice(0, 10).map(el => {\n\tvar url = String(el.select('a:eq(0)').attr('href')).replace(/^\\//, baseUrl.match(/(.+?\\/\\/[^\\/]+\\/)/)[1]);\n\tvar J = org.jsoup.Jsoup.parse(java.ajax(url));\n\tvar o = selector => String(J.select(selector).text());\n\tvar og = selector => String(J.select('[property=\"og:' + selector + '\"]').attr('content'));\n\treturn {\n\t\tname: og('novel:book_name').replace(/(全文|小说|免费阅读|最新章节).*|[(（].*[）)]/g, ''),\n\t\tauthor: og('novel:author'),\n\t\tkind: og('novel:category') + ',' + og('novel:status').replace(/中|已/, ''),\n\t\tlatest: og('novel:latest_chapter_name').replace(/^(正文|VIP章节|最新章节)?(\\s+|_)|[\\(（【].*[求更谢乐发推].*/g, '') + ' • ' + og('novel:update_time').replace(/(T|\\s).*/, ' ').replace(/\\//g, '-'),\n\t\tintro: og('description').replace(/.*(观看小说|简介)[:：]|各位书友.*/g, '').replace(/\\s+/g, ''),\n\t\tcover: og('image'),\n\t\turl: url,\n\t};\n}); \n</js>",
             "name": "name",
@@ -17655,7 +17656,6 @@
             "nextContentUrl": "text.下一页@href",
             "replaceRegex": ""
         },
-        "loginJs": "",
         "tag": "翾嘉染晚"
     },
     {
@@ -17706,6 +17706,7 @@
             "replaceRegex": "##(温馨提示|百度搜索).+"
         },
         "key": "https://m.ah123z.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.fk.1@tag.li",
             "name": "tag.a.1@text",
@@ -17733,7 +17734,6 @@
             "nextContentUrl": "//div[@class='nr_page']//a[text()='下一页']/@href",
             "replaceRegex": "##(温馨提示|百度搜索).+"
         },
-        "loginJs": "",
         "tag": "爱好中文网"
     },
     {
@@ -17858,6 +17858,7 @@
             "content": "id.article.0@tag.p[!-1,-2]@text"
         },
         "key": "https://www.dengbi.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.searchresult",
             "name": "tag.h3.0@text",
@@ -17887,7 +17888,6 @@
         "contentRule": {
             "content": "id.article.0@tag.p[!-1,-2]@text"
         },
-        "loginJs": "",
         "tag": "灯笔小说网"
     },
     {
@@ -17946,6 +17946,7 @@
             "replaceRegex": "##\\.pbtxt."
         },
         "key": "http://www.95shubao.net",
+        "loginJs": "",
         "searchRule": {
             "bookList": "tbody tr!0",
             "name": "td.0@text",
@@ -17985,7 +17986,6 @@
             "content": "#content@textNodes",
             "replaceRegex": "##\\.pbtxt."
         },
-        "loginJs": "",
         "tag": "📦 九五书包"
     },
     {
@@ -18033,6 +18033,7 @@
             "content": "id.content@textNodes##武林中文网.+|最新章节！"
         },
         "key": "https://www.zw50.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tag.tr!0||class.liebiao_top",
             "name": "class.odd.0@tag.a.0@text||class.intro@tag.li.0@tag.h2.0@text||id.info@tag.h1@textNodes",
@@ -18059,7 +18060,6 @@
         "contentRule": {
             "content": "id.content@textNodes##武林中文网.+|最新章节！"
         },
-        "loginJs": "",
         "tag": "武林中文网"
     },
     {
@@ -18111,6 +18111,7 @@
             "replaceRegex": "##一秒记住.*免费阅读.|笔趣阁.*"
         },
         "key": "https://www.xbiquge.so",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".novelslistss li",
             "name": "a.0@text",
@@ -18141,7 +18142,6 @@
             "content": "#content@html",
             "replaceRegex": "##一秒记住.*免费阅读.|笔趣阁.*"
         },
-        "loginJs": "",
         "tag": "📦 新笔趣阁"
     },
     {
@@ -18192,6 +18192,7 @@
             "content": "data.chapterInfo.content<js>java.aesBase64DecodeToString(result,\"6CE93717FBEA3E4F\",\"AES/CBC/NoPadding\",\"6CE93717FBEA3E4F\")</js>##\\#\\#\\#\\$\\$\\$##<br>"
         },
         "key": "http://www.zmtt.net",
+        "loginJs": "",
         "searchRule": {
             "bookList": "data",
             "name": "name@put:{bid:_id}",
@@ -18221,7 +18222,6 @@
         "contentRule": {
             "content": "data.chapterInfo.content<js>java.aesBase64DecodeToString(result,\"6CE93717FBEA3E4F\",\"AES/CBC/NoPadding\",\"6CE93717FBEA3E4F\")</js>##\\#\\#\\#\\$\\$\\$##<br>"
         },
-        "loginJs": "",
         "tag": "舟默途桐"
     },
     {
@@ -18270,6 +18270,7 @@
             "imageStyle": "0"
         },
         "key": "https://doupocangqiong1.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.marklist.0@tag.li[0:19]",
             "name": "class.novelname.0@text",
@@ -18295,7 +18296,6 @@
             "content": "id.chaptercontent@html",
             "imageStyle": "0"
         },
-        "loginJs": "",
         "tag": "斗破苍穹小说网"
     },
     {
@@ -18346,6 +18346,7 @@
             "imageStyle": "0"
         },
         "key": "http://www.51ggd.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.item-pic",
             "name": "tag.h3@tag.a@text",
@@ -18377,7 +18378,6 @@
             "replaceRegex": "<js>result.replace(/作者有话要说：\\s*|作者有话要说/,'◎作者有话说：\\n').replace(/※※※*/,'◎作者有话说：\\n')</js>\n##◎作者有话说：\\s*感谢(在|投出|灌溉|小天使|.*扔了)*.*(小天使|老板|营养液|火箭炮|地雷|手榴弹|浅水炸弹|深水鱼雷)[\\s\\S]+|感谢(在|投出|灌溉|小天使|.*扔了).*?(小天使|老板|营养液|火箭炮|地雷|手榴弹|浅水炸弹|深水鱼雷)[\\s\\S]+|记住我们的网址噢。百度搜;格！！格！！党\\.或者直接输域名/g/g/d/o/|书友群：\\d+.*|又换域名了.+一定要收藏.+",
             "imageStyle": "0"
         },
-        "loginJs": "",
         "tag": "五一格格"
     },
     {
@@ -18427,6 +18427,7 @@
             "imageStyle": "0"
         },
         "key": "https://www.wcxsw.org",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.novelslist2@tag.li!0",
             "name": "tag.a.0@text",
@@ -18453,7 +18454,6 @@
             "content": "id.content@html",
             "imageStyle": "0"
         },
-        "loginJs": "",
         "tag": "无错小说"
     },
     {
@@ -18516,6 +18516,7 @@
             "content": ".box_box@textNodes"
         },
         "key": "https://www.7017k.net",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".ul_b_list@li",
             "name": "a.0@text",
@@ -18555,7 +18556,6 @@
         "contentRule": {
             "content": ".box_box@textNodes"
         },
-        "loginJs": "",
         "tag": "💠 七零一七"
     },
     {
@@ -18605,6 +18605,7 @@
             "imageStyle": "0"
         },
         "key": "https://m.wcxsw.org",
+        "loginJs": "",
         "searchRule": {
             "bookList": "tag.dl",
             "name": "tag.a.0@text##^\\[(连载|完结)\\]",
@@ -18631,7 +18632,6 @@
             "content": "id.content.0@html##【.+?咪咪.+?】|【(话说|讲真|推荐).+?】",
             "imageStyle": "0"
         },
-        "loginJs": "",
         "tag": "大文学无错小说网 - 手机版"
     },
     {
@@ -18689,6 +18689,7 @@
             "replaceRegex": "##.*回.*网.*址.*社.*区|.*w.*w.*w.*点.*"
         },
         "key": "https://www.gaysay.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".SHsectionThree-middle p",
             "name": "a.1@text",
@@ -18726,7 +18727,6 @@
             "content": "#C0NTENT@p@html",
             "replaceRegex": "##.*回.*网.*址.*社.*区|.*w.*w.*w.*点.*"
         },
-        "loginJs": "",
         "tag": "基友书屋"
     },
     {
@@ -18771,6 +18771,7 @@
             "imageStyle": "0"
         },
         "key": "http://m.ndlib.cn",
+        "loginJs": "http://m.ndlib.cn",
         "searchRule": {
             "bookList": "<js>\njava.log(source.getSource​())\n\neval(String(source.getSource​().bookSourceComment))\n\nvar data ={\n timeStamp:Date.now(),\n bigType:\"0\",\n pageSize:100,\n pageNum:1\n};\n\nif(baseUrl.match(/categoryId/)){\ndata.categoryId=baseUrl.match(/categoryId=(\\d+)/)[1];\nurl=getPostUrl(data,'qryCategoryResList')\n}else{\ndata.content=String(java.get('key'));\nurl=getPostUrl(data,'qrySearchList')\n}\n\njava.ajax(url)\n</js>\n$.returnObject.resAndMagResult[*]||$.returnObject[*]",
             "name": "{{$.resourceInfo.name}}{{$.magInfo.brandName&&$.magInfo.magName##\\n##•}}",
@@ -18792,7 +18793,6 @@
             "content": "$.returnObject[0].content||$.returnObject.content||$.returnObject.url||$.returnObject\n@js:\nif('{{$.resultCode}}'==\"1000\" || '{{$.resultCode}}'.match(/^500/)){result=result}else{result='无法获取内容？请登录后，返回详情页刷新书籍，然后刷新正文'}\nif(java.get('type')=='4'){\nif(book.type=='0'){\nresult='这是音频文件，加入书架后，详情页右上角点编辑按钮，将书籍类型改为音频后保存<br>'+result;\n}else{result=result}\n}",
             "imageStyle": "0"
         },
-        "loginJs": "http://m.ndlib.cn",
         "tag": "移动阅读·出版"
     },
     {
@@ -18851,6 +18851,7 @@
             "replaceRegex": "##乐文小说.*|手机用户请.*|.*免费小说.*|.*502情况.*|网om】，|一秒记住.*免费阅读."
         },
         "key": "https://m.lwlewenxs.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".list-item",
             "name": "a.1@text##\\_.*",
@@ -18890,7 +18891,6 @@
             "nextContentUrl": "#pb_next@href",
             "replaceRegex": "##乐文小说.*|手机用户请.*|.*免费小说.*|.*502情况.*|网om】，|一秒记住.*免费阅读."
         },
-        "loginJs": "",
         "tag": "📦 乐文小说"
     },
     {
@@ -18946,6 +18946,7 @@
             "content": "tag.article@html||class.content@p@html||class.article@html"
         },
         "key": "https://read.douban.com",
+        "loginJs": "https://read.douban.com/app/",
         "searchRule": {
             "bookList": "<js>\nlist=JSON.parse(result);\nJson=[]\nfor(i in list){\nif(list[i].title.indexOf(java.get('key'))>-1){\nJson.push(list[i])\n}\n}\nresult=JSON.stringify(Json)\n</js>\n$.[*]",
             "name": "$.title",
@@ -18978,7 +18979,6 @@
         "contentRule": {
             "content": "tag.article@html||class.content@p@html||class.article@html"
         },
-        "loginJs": "https://read.douban.com/app/",
         "tag": "豆瓣阅读·出版"
     },
     {
@@ -19124,6 +19124,7 @@
             "content": "class.article-content.0@html##\\(本章完\\)"
         },
         "key": "https://www.23qb.com",
+        "loginJs": "https://www.23qb.com/login.php",
         "searchRule": {
             "bookList": "class.module-search-item",
             "name": "tag.a.0@title",
@@ -19158,7 +19159,6 @@
         "contentRule": {
             "content": "class.article-content.0@html##\\(本章完\\)"
         },
-        "loginJs": "https://www.23qb.com/login.php",
         "tag": "铅笔小说"
     },
     {
@@ -19201,6 +19201,7 @@
             "content": "class.m-article-text@html"
         },
         "key": "https://www.huaidan1234.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "tag.article",
             "name": "h3@text##(.*?)全文阅读##$1###",
@@ -19220,7 +19221,6 @@
         "contentRule": {
             "content": "class.m-article-text@html"
         },
-        "loginJs": "",
         "tag": "坏蛋1234·出版"
     },
     {
@@ -19278,6 +19278,7 @@
             "imageStyle": "0"
         },
         "key": "https://www.99csw.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".list_box li",
             "name": "h2@text",
@@ -19315,7 +19316,6 @@
             "replaceRegex": "##\\s*(([ｈh].+)?([wｗ]+.)?[９9]+[ｌl][ｉi][ｂb].[ｎn][ｅe][ｔt]|九.?九.{1,5}书.?网?)\\s*",
             "imageStyle": "0"
         },
-        "loginJs": "",
         "tag": "📚 九九藏书"
     },
     {
@@ -19372,6 +19372,7 @@
             "imageStyle": "TEXT"
         },
         "key": "https://www.guishuji.cc",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".excerpts-wrapper li",
             "name": "a.0@text##《|》",
@@ -19408,7 +19409,6 @@
             "content": ".article-content@html",
             "imageStyle": "TEXT"
         },
-        "loginJs": "",
         "tag": "📚 鬼书集网"
     },
     {
@@ -19684,6 +19684,7 @@
             "content": ".r-section@p@html"
         },
         "key": "https://read.lmeee.com",
+        "loginJs": "https://read.lmeee.com",
         "searchRule": {
             "bookList": ".book-w",
             "name": "a.1@text",
@@ -19713,7 +19714,6 @@
         "contentRule": {
             "content": ".r-section@p@html"
         },
-        "loginJs": "https://read.lmeee.com",
         "tag": "📚 拉米阅读"
     },
     {
@@ -19777,6 +19777,7 @@
             "replaceRegex": ""
         },
         "key": "https://sj.qubook.cc",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".sslist li",
             "name": "a.1@text##\\s.*",
@@ -19820,7 +19821,6 @@
             "nextContentUrl": "",
             "replaceRegex": ""
         },
-        "loginJs": "",
         "tag": "📥 手机趣书"
     },
     {
@@ -19884,6 +19884,7 @@
             "replaceRegex": ""
         },
         "key": "https://sj.downbook.cc",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".lb li",
             "name": "a.0@text##\\s.*",
@@ -19927,7 +19928,6 @@
             "nextContentUrl": "",
             "replaceRegex": ""
         },
-        "loginJs": "",
         "tag": "📥 手机当书"
     },
     {
@@ -19995,6 +19995,7 @@
             "sourceRegex": ""
         },
         "key": "http://zxcs.me",
+        "loginJs": "",
         "searchRule": {
             "bookList": ":<dt>[^\"]+\"([^\"]+)[^《]+《([^》]+)》（([^）]+)[^：]+：([^<]+)[^：]+：([^【]+)[^：]+：([^<]+)[^：]+[^>]+>([^<]+)[^\"]+[^>]+>([^<]+)(?:[^：]+：){2}([^<]+)",
             "name": "$2",
@@ -20041,7 +20042,6 @@
             "webJs": "",
             "sourceRegex": ""
         },
-        "loginJs": "",
         "tag": "📥 知轩藏书"
     },
     {
@@ -20290,6 +20290,7 @@
             "nextContentUrl": ""
         },
         "key": "https://noveless.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".excerpt",
             "name": "a.1@text##精校全本\\s",
@@ -20330,7 +20331,6 @@
             "content": "@js:content=java.getString(\".plus_l li:not(:has(span))@html\",false)+'<br> ━ 长按选择浏览器打开下载 ━ <br>'+java.getElements(\".list a\")\n.toArray()\n.map(a => '【' + a.text() + '】' + a.attr('href'))\n.join('\\n');",
             "nextContentUrl": ""
         },
-        "loginJs": "",
         "tag": "📥 书荒部落"
     },
     {
@@ -20383,6 +20383,7 @@
             "imageStyle": "0"
         },
         "key": "http://www.acgzc.com",
+        "loginJs": "http://www.acgzc.com/index.php/portal/signin",
         "searchRule": {
             "bookList": ".rank-detail@ul",
             "name": "a.1@text",
@@ -20415,7 +20416,6 @@
             "content": "id.z_zy@html",
             "imageStyle": "0"
         },
-        "loginJs": "http://www.acgzc.com/index.php/portal/signin",
         "tag": "💐 ACGZC"
     },
     {
@@ -20467,6 +20467,7 @@
             "nextContentUrl": ""
         },
         "key": "http://noveless.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "tag.article",
             "name": "h2 a@text@put:{k:'@css:[rel]@text'}@js:java.put('n',result)##精校全本",
@@ -20498,7 +20499,6 @@
             "content": "@js:book.intro+'<img src=\"'+book.coverUrl+'\"/>'",
             "nextContentUrl": ""
         },
-        "loginJs": "",
         "tag": "书荒部落"
     },
     {
@@ -20647,6 +20647,7 @@
             "replaceRegex": "##第.*章.*|，最快更新最新章节！|.*完整章节\\)|[\\(（]本章完[\\)）].*"
         },
         "key": "http://www.tu93.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".col-md-10",
             "name": "a.0@text",
@@ -20690,7 +20691,6 @@
             "sourceRegex": "",
             "replaceRegex": "##第.*章.*|，最快更新最新章节！|.*完整章节\\)|[\\(（]本章完[\\)）].*"
         },
-        "loginJs": "",
         "tag": "📦 兔九三网"
     },
     {
@@ -21141,6 +21141,7 @@
             "nextContentUrl": ""
         },
         "key": "https://m.dijiuben.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".SHsectionThree-middle  p",
             "name": "tag.span.1@text",
@@ -21170,7 +21171,6 @@
             "content": "id.content@p@html##喜欢.*更新速度最快。",
             "nextContentUrl": ""
         },
-        "loginJs": "",
         "tag": "第九中文"
     },
     {
@@ -21234,6 +21234,7 @@
             "nextContentUrl": ""
         },
         "key": "https://apk-lb-play.fodexin.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "$.data.books[*]",
             "name": "name##（.*）",
@@ -21277,7 +21278,6 @@
             "content": "<js>\nvar javaImport = new JavaImporter();\njavaImport.importPackage(\n    Packages.java.lang,\n    Packages.javax.crypto,\n    Packages.javax.crypto.spec,\n    Packages.java.security,\n    Packages.java.security.interfaces,\n    Packages.java.security.spec,\n    Packages.java.io,\n    Packages.java.util\n);\nwith(javaImport){\n    function encrypt(str){\njmkey=[48,-126,2,34,48,13,6,9,42,-122,72,-122,-9,13,1,1,1,5,0,3,-126,2,15,0,48,-126,2,10,2,-126,2,1,0,-40,104,121,-84,-28,-99,-13,-100,21,12,95,14,1,110,44,31,75,-116,107,42,-39,52,59,-91,-80,-15,28,102,-4,-4,-91,-98,-92,-80,-37,-63,68,35,45,-42,75,52,-54,61,40,-67,-36,79,-56,107,2,34,-20,67,123,-126,-107,37,46,-3,51,64,-17,64,-126,-98,-45,-51,28,-12,78,-87,38,-62,87,-55,-102,27,-27,-111,1,75,86,30,-20,-5,-44,-17,-87,-32,-107,42,77,116,-71,-124,-109,-117,-28,-56,-107,59,-106,-56,118,82,-76,-128,56,75,15,15,-9,-15,-101,53,-47,-117,-71,-112,-43,-100,61,67,-113,49,-82,87,104,-34,-74,15,-24,-113,37,109,-90,-115,52,6,-95,23,111,125,-106,42,-122,74,-15,71,-23,-116,32,25,83,-19,8,72,99,-54,47,-112,22,-71,76,94,122,-77,99,46,-74,-118,-100,106,58,-63,-106,30,23,-84,90,23,-45,-85,124,-56,8,-101,42,-33,90,-32,29,-70,-103,93,28,1,-45,-81,-98,68,69,-107,-75,92,-95,-123,11,29,76,-103,-15,-23,-4,-16,107,122,52,6,50,-29,52,-25,-123,-33,59,-78,94,49,-2,70,18,85,37,99,21,-103,-12,97,-11,61,-28,37,100,33,119,51,94,-113,127,5,-49,-47,-60,17,122,-23,117,17,-100,-72,54,-37,16,-116,-99,35,-122,-86,85,87,-58,107,-13,-61,-93,-78,-88,113,14,-2,-66,52,105,-44,24,43,79,-114,-19,73,-97,-10,-20,-48,90,18,-59,-2,-20,89,2,115,45,-11,-47,-13,69,-122,-2,-7,-30,-91,14,-38,-29,62,41,-103,107,127,-77,-59,-83,20,118,-17,123,-10,-119,123,32,79,104,-75,-112,-11,-88,92,0,-57,116,-95,-26,96,115,84,43,-90,-84,124,-104,121,-116,-122,106,24,112,-19,120,49,-26,-11,66,17,60,-24,69,-122,-113,-45,9,58,-83,-14,57,72,-67,115,-34,-48,32,-34,53,31,-59,-102,-102,-49,100,9,18,-61,-35,69,18,-71,-97,-22,77,-109,22,-9,-75,-73,104,-55,77,37,16,63,-101,83,-59,46,93,121,-124,59,120,34,-10,45,-92,24,-78,98,-3,93,-82,15,-5,53,-17,-17,127,89,-76,-19,53,62,112,95,102,114,-82,37,-68,-56,-40,-25,-22,-108,41,101,-94,67,110,10,-119,115,-85,-36,-103,0,14,105,-60,37,-127,-107,-2,125,-3,125,-113,-61,-25,-43,-8,79,13,101,-103,32,-54,-68,121,16,-79,113,-118,-100,39,-3,-90,-24,-51,-108,-78,120,-109,-86,-116,99,0,69,-72,97,-65,-15,2,3,1,0,1];\nkey=KeyFactory.getInstance(\"RSA\").generatePublic(new X509EncodedKeySpec(jmkey));\n        var bArr=String(str).getBytes(\"UTF-8\");\n        var chipher=Cipher.getInstance(\"RSA/ECB/PKCS1Padding\");\n        chipher.init(1,key);\n       return chipher.doFinal(bArr);\n       }\n       function encode(bArr){\n       \tvar bArr2=String(\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/\").getBytes(\"UTF_8\");\n       bArr3 = [];\n        length = bArr.length - (bArr.length % 3);\n        i = 0;\n        i2 = 0;\n        while (i < length) {     \t\n            i3 = i + 1;\n            b2 = bArr[i];\n            i4 = i3 + 1;\n            b3 = bArr[i3];\n            i = i4 + 1;\n            b4 = bArr[i4];\n            i5 = i2 + 1;\n            bArr3[i2] = bArr2[(b2 & 255) >> 2];\n            i6 = i5 + 1;\n            bArr3[i5] = bArr2[((b2 & 3) << 4) | ((b3 & 255) >> 4)];\n            i7 = i6 + 1;\n            bArr3[i6] = bArr2[((b3 & 15) << 2) | ((b4 & 255) >> 6)];\n            i2 = i7 + 1;\n            bArr3[i7] = bArr2[b4 & 63];\n        }\n        length2 = bArr.length - length;\n        if (length2 == 1) {\n            b5 = bArr[i];\n            i8 = i2 + 1;\n            bArr3[i2] = bArr2[(b5 & 255) >> 2];\n            i9 = i8 + 1;\n            bArr3[i8] = bArr2[(b5 & 3) << 4];\n            b6 = 61;\n            bArr3[i9] = b6;\n            bArr3[i9 + 1] = b6;\n        } else if (length2 == 2) {\n            i10 = i + 1;\n            b7 = bArr[i];\n            b8 = bArr[i10];\n            i11 = i2 + 1;\n            bArr3[i2] = bArr2[(b7 & 255) >> 2];\n            i12 = i11 + 1;\n            bArr3[i11] = bArr2[((b7 & 3) << 4) | ((b8 & 255) >> 4)];\n            bArr3[i12] = bArr2[(b8 & 15) << 2];\n            bArr3[i12 + 1] = 61;\n        }\n        return new String(bArr3,\"UTF_8\");\n     }\n}\nti=new Date()/1000;\nme=ti%60;\n_5=Math.round(ti-me);\nmd=java.md5Encode(\"play\"+java.get(\"bid\")+java.get(\"pid\"));\nmd_5=md+\"1449682949\"+_5;\n  t=java.md5Encode(md_5);\n  str='{\"m\":\"play\",\"t\":\"'+t+'\",\"aid\":\"'+java.get(\"bid\")+'\",\"pid\":\"'+java.get(\"pid\")+'\"}';\nbm=java.encodeURI(encode(encrypt(str)));\nurl=\"https://apk-lb-play.fodexin.com/api2/web/index.php/?r=api,\"\npost={\n  \"method\": \"POST\",\n  \"body\":\"params=\"+String(bm)+\"&version=1.1.3\",\n  \"headers\":{\n\t'Referer':'https://apk.jqkan.com/',\n\t'User-Agent':'laobai_tv/1.1.3(Mozilla/5.0 (Linux; Android 10; Redmi Note 8 Build/PKQ1.190616.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/74.0.3729.186 Mobile Safari/537.36)'\n}\n\t}\nurl+=JSON.stringify(post)\n//java.log(url)\njava.ajax(url)\n</js>$.data.url\n<js>\npost={\n  \"headers\":{\n\t'Referer':'https://apk-lb.iiszg.com/',\n\t'User-Agent':'laobai_tv/1.1.3(Mozilla/5.0 (Linux; Android 10; Redmi Note 8 Build/PKQ1.190616.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/74.0.3729.186 Mobile Safari/537.36)'\n}\n\t}\n\tresult+\",\"+JSON.stringify(post)\n</js>",
             "nextContentUrl": ""
         },
-        "loginJs": "",
         "tag": "老白故事"
     },
     {
@@ -21729,6 +21729,7 @@
             "content": "data.chapterInfo.content<js>java.aesBase64DecodeToString(result,\"6CE93717FBEA3E4F\",\"AES/CBC/NoPadding\",\"6CE93717FBEA3E4F\")</js>##\\#\\#\\#\\$\\$\\$##<br>"
         },
         "key": "http://www.lianjianxsw.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "$.data",
             "name": "$.name@put:{bid:_id}",
@@ -21765,7 +21766,6 @@
         "contentRule": {
             "content": "data.chapterInfo.content<js>java.aesBase64DecodeToString(result,\"6CE93717FBEA3E4F\",\"AES/CBC/NoPadding\",\"6CE93717FBEA3E4F\")</js>##\\#\\#\\#\\$\\$\\$##<br>"
         },
-        "loginJs": "",
         "tag": "读书阁"
     },
     {
@@ -21826,6 +21826,7 @@
             "replaceRegex": "##<!--go-->|千千.*最新章节！|<!--over-->|zt0G|.*第.*章.*|\\~经\\^\\^小\\！说\\レ|首发\\]|永久网址.*请牢记！"
         },
         "key": "https://novel-api.elklk.cn/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "$..list[*]",
             "name": "$.name",
@@ -21866,7 +21867,6 @@
             "content": "$..content##你正在使用.*敬请见谅。@js:\nif(result.match(/{{}\\}/)){\neval(String(source.bookSourceComment));\n\t\tresult = decode(result);\n\t}\nresult",
             "replaceRegex": "##<!--go-->|千千.*最新章节！|<!--over-->|zt0G|.*第.*章.*|\\~经\\^\\^小\\！说\\レ|首发\\]|永久网址.*请牢记！"
         },
-        "loginJs": "",
         "tag": "9x阅读器"
     },
     {
@@ -21930,6 +21930,7 @@
             "content": "<js>\nvar javaImport = new JavaImporter();\njavaImport.importPackage(\n    Packages.java.lang,\n    Packages.javax.crypto.spec,\n    Packages.javax.crypto,\n    Packages.android.util\n);\n\nwith(javaImport){\n    function decrypt(str){\n        var key=SecretKeySpec(String(\"ZKYm5vSUhvcG9IbXNZTG1pb2\").getBytes(),\"DESede\");\n        var iv=IvParameterSpec(String(\"01234567\").getBytes());\n        var bytes=Base64.decode(String(str).getBytes(),2);\n        var chipher=Cipher.getInstance(\"DESede/CBC/PKCS5Padding\");\n        chipher.init(2,key,iv);\n        return String(chipher.doFinal(bytes));\n    }\n}\ndecrypt(JSON.parse(result).data.replace(/(\\r\\n)|(\\n)|(\\r)/g,''))\n</js>content##【.*咪咪阅读.*】"
         },
         "key": "http://m.nshkedu.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "<js>\nvar javaImport = new JavaImporter();\njavaImport.importPackage(\n    Packages.java.lang,\n    Packages.javax.crypto,\n    Packages.javax.crypto.spec,\n    Packages.android.util\n);\n\nwith(javaImport){\n    function decrypt(str){\n        var key=SecretKeySpec(String(\"ZKYm5vSUhvcG9IbXNZTG1pb2\").getBytes(),\"DESede\");\n        var iv=IvParameterSpec(String(\"01234567\").getBytes());\n        var bytes=Base64.decode(String(str).getBytes(),2);\n        var chipher=Cipher.getInstance(\"DESede/CBC/PKCS5Padding\");\n        chipher.init(2,key,iv);\n        return String(chipher.doFinal(bytes));\n    }\n}\ndecrypt(JSON.parse(result).data.replace(/(\\r\\n)|(\\n)|(\\r)/g,''))\n</js>result",
             "name": "book_name@put:{bid:$.book_id}",
@@ -21972,7 +21973,6 @@
         "contentRule": {
             "content": "<js>\nvar javaImport = new JavaImporter();\njavaImport.importPackage(\n    Packages.java.lang,\n    Packages.javax.crypto.spec,\n    Packages.javax.crypto,\n    Packages.android.util\n);\n\nwith(javaImport){\n    function decrypt(str){\n        var key=SecretKeySpec(String(\"ZKYm5vSUhvcG9IbXNZTG1pb2\").getBytes(),\"DESede\");\n        var iv=IvParameterSpec(String(\"01234567\").getBytes());\n        var bytes=Base64.decode(String(str).getBytes(),2);\n        var chipher=Cipher.getInstance(\"DESede/CBC/PKCS5Padding\");\n        chipher.init(2,key,iv);\n        return String(chipher.doFinal(bytes));\n    }\n}\ndecrypt(JSON.parse(result).data.replace(/(\\r\\n)|(\\n)|(\\r)/g,''))\n</js>content##【.*咪咪阅读.*】"
         },
-        "loginJs": "",
         "tag": "文趣阁"
     },
     {
@@ -22036,6 +22036,7 @@
             "content": "data[0].content"
         },
         "key": "https://ggs.manmeng168.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "$.data.novel_list||$.data",
             "name": "$.name@put:{id:id,name:name,author:author}",
@@ -22078,7 +22079,6 @@
         "contentRule": {
             "content": "data[0].content"
         },
-        "loginJs": "",
         "tag": "番薯小说"
     },
     {
@@ -22243,6 +22243,7 @@
             "content": "data[0].content"
         },
         "key": "https://g21.manmeng168.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "$.data.novel_list||$.data",
             "name": "$.name@put:{id:id,name:name,author:author}",
@@ -22285,7 +22286,6 @@
         "contentRule": {
             "content": "data[0].content"
         },
-        "loginJs": "",
         "tag": "番薯免费小说"
     },
     {
@@ -22886,6 +22886,7 @@
             "content": "$.data##九桃小说.*最新域名.*org\\)"
         },
         "key": "https://api.97yd.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "$.data[*]",
             "name": "$.title##最新章节|全文(免费)?阅读|阅读全文",
@@ -22927,7 +22928,6 @@
         "contentRule": {
             "content": "$.data##九桃小说.*最新域名.*org\\)"
         },
-        "loginJs": "",
         "tag": "必看悦读"
     },
     {
@@ -22991,6 +22991,7 @@
             "content": "<js>\nvar javaImport = new JavaImporter();\njavaImport.importPackage(\n    Packages.java.lang,\n    Packages.javax.crypto.spec,\n    Packages.javax.crypto,\n    Packages.android.util\n);\n\nwith(javaImport){\n    function decrypt(str){\n        var key=SecretKeySpec(String(\"ZKYm5vSUhvcG9IbXNZTG1pb2\").getBytes(),\"DESede\");\n        var iv=IvParameterSpec(String(\"01234567\").getBytes());\n        var bytes=Base64.decode(String(str).getBytes(),2);\n        var chipher=Cipher.getInstance(\"DESede/CBC/PKCS5Padding\");\n        chipher.init(2,key,iv);\n        return String(chipher.doFinal(bytes));\n    }\n}\ndecrypt(JSON.parse(result).data.replace(/(\\r\\n)|(\\n)|(\\r)/g,''))\n</js>content##7017k"
         },
         "key": "http://m.damaoli.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "<js>\nvar javaImport = new JavaImporter();\njavaImport.importPackage(\n    Packages.java.lang,\n    Packages.javax.crypto,\n    Packages.javax.crypto.spec,\n    Packages.android.util\n);\n\nwith(javaImport){\n    function decrypt(str){\n        var key=SecretKeySpec(String(\"ZKYm5vSUhvcG9IbXNZTG1pb2\").getBytes(),\"DESede\");\n        var iv=IvParameterSpec(String(\"01234567\").getBytes());\n        var bytes=Base64.decode(String(str).getBytes(),2);\n        var chipher=Cipher.getInstance(\"DESede/CBC/PKCS5Padding\");\n        chipher.init(2,key,iv);\n        return String(chipher.doFinal(bytes));\n    }\n}\ndecrypt(JSON.parse(result).data.replace(/(\\r\\n)|(\\n)|(\\r)/g,''))\n</js>result",
             "name": "book_name@put:{bid:$.book_id}",
@@ -23033,7 +23034,6 @@
         "contentRule": {
             "content": "<js>\nvar javaImport = new JavaImporter();\njavaImport.importPackage(\n    Packages.java.lang,\n    Packages.javax.crypto.spec,\n    Packages.javax.crypto,\n    Packages.android.util\n);\n\nwith(javaImport){\n    function decrypt(str){\n        var key=SecretKeySpec(String(\"ZKYm5vSUhvcG9IbXNZTG1pb2\").getBytes(),\"DESede\");\n        var iv=IvParameterSpec(String(\"01234567\").getBytes());\n        var bytes=Base64.decode(String(str).getBytes(),2);\n        var chipher=Cipher.getInstance(\"DESede/CBC/PKCS5Padding\");\n        chipher.init(2,key,iv);\n        return String(chipher.doFinal(bytes));\n    }\n}\ndecrypt(JSON.parse(result).data.replace(/(\\r\\n)|(\\n)|(\\r)/g,''))\n</js>content##7017k"
         },
-        "loginJs": "",
         "tag": "笔书阁❶"
     },
     {
@@ -23097,6 +23097,7 @@
             "content": "<js>\nvar javaImport = new JavaImporter();\njavaImport.importPackage(\n    Packages.java.lang,\n    Packages.javax.crypto.spec,\n    Packages.javax.crypto,\n    Packages.android.util\n);\n\nwith(javaImport){\n    function decrypt(str){\n        var key=SecretKeySpec(String(\"ZKYm5vSUhvcG9IbXNZTG1pb2\").getBytes(),\"DESede\");\n        var iv=IvParameterSpec(String(\"01234567\").getBytes());\n        var bytes=Base64.decode(String(str).getBytes(),2);\n        var chipher=Cipher.getInstance(\"DESede/CBC/PKCS5Padding\");\n        chipher.init(2,key,iv);\n        return String(chipher.doFinal(bytes));\n    }\n}\ndecrypt(JSON.parse(result).data.replace(/(\\r\\n)|(\\n)|(\\r)/g,''))\n</js>content##【.*咪咪阅读.*】"
         },
         "key": "http://m.dushuapp.net/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "<js>\nvar javaImport = new JavaImporter();\njavaImport.importPackage(\n    Packages.java.lang,\n    Packages.javax.crypto,\n    Packages.javax.crypto.spec,\n    Packages.android.util\n);\n\nwith(javaImport){\n    function decrypt(str){\n        var key=SecretKeySpec(String(\"ZKYm5vSUhvcG9IbXNZTG1pb2\").getBytes(),\"DESede\");\n        var iv=IvParameterSpec(String(\"01234567\").getBytes());\n        var bytes=Base64.decode(String(str).getBytes(),2);\n        var chipher=Cipher.getInstance(\"DESede/CBC/PKCS5Padding\");\n        chipher.init(2,key,iv);\n        return String(chipher.doFinal(bytes));\n    }\n}\ndecrypt(JSON.parse(result).data.replace(/(\\r\\n)|(\\n)|(\\r)/g,''))\n</js>result",
             "name": "book_name@put:{bid:$.book_id}",
@@ -23139,7 +23140,6 @@
         "contentRule": {
             "content": "<js>\nvar javaImport = new JavaImporter();\njavaImport.importPackage(\n    Packages.java.lang,\n    Packages.javax.crypto.spec,\n    Packages.javax.crypto,\n    Packages.android.util\n);\n\nwith(javaImport){\n    function decrypt(str){\n        var key=SecretKeySpec(String(\"ZKYm5vSUhvcG9IbXNZTG1pb2\").getBytes(),\"DESede\");\n        var iv=IvParameterSpec(String(\"01234567\").getBytes());\n        var bytes=Base64.decode(String(str).getBytes(),2);\n        var chipher=Cipher.getInstance(\"DESede/CBC/PKCS5Padding\");\n        chipher.init(2,key,iv);\n        return String(chipher.doFinal(bytes));\n    }\n}\ndecrypt(JSON.parse(result).data.replace(/(\\r\\n)|(\\n)|(\\r)/g,''))\n</js>content##【.*咪咪阅读.*】"
         },
-        "loginJs": "",
         "tag": "笔书阁❷"
     },
     {
@@ -23833,6 +23833,7 @@
             "nextContentUrl": ""
         },
         "key": "https://www.23uswx.net/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tag.tr!0",
             "name": "tag.td.0@tag.a@text##\\（.*|\\(.*|免费阅读|全文.*阅读|最新章节|笔趣阁|小说",
@@ -23867,7 +23868,6 @@
             "content": "id.content@html##最新网址.*net|顶点小说.*net|最快更新.*最新章节！",
             "nextContentUrl": ""
         },
-        "loginJs": "",
         "tag": "顶点小说③"
     },
     {
@@ -23915,6 +23915,7 @@
             "content": "id.content@html"
         },
         "key": "http://www.shuquzw.info/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tr",
             "name": "tag.td.0@a@text",
@@ -23942,7 +23943,6 @@
         "contentRule": {
             "content": "id.content@html"
         },
-        "loginJs": "",
         "tag": "思路客①"
     },
     {
@@ -23999,6 +23999,7 @@
             "content": "id.content@html##天才一秒记住本站.*无广告！|章节错误.*请耐心等待。"
         },
         "key": "http://www.isiluke.net/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.novelslist2@tag.li",
             "name": "class.s2@tag.a@text",
@@ -24035,7 +24036,6 @@
         "contentRule": {
             "content": "id.content@html##天才一秒记住本站.*无广告！|章节错误.*请耐心等待。"
         },
-        "loginJs": "",
         "tag": "思路客②"
     },
     {
@@ -24165,6 +24165,7 @@
             "replaceRegex": ""
         },
         "key": "https://www.qbtxt.net/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.novelslistss@tag.li||id.maininfo",
             "name": "class.s2@tag.a@text||id.info@h1@text",
@@ -24202,7 +24203,6 @@
             "content": "id.content@html##全本小说网.*最新章节！|全本小说网.*最快更新|最新章节！|一秒记住.*免费阅读！|.*第.*章.*|笔趣阁.*最快更新.*",
             "replaceRegex": ""
         },
-        "loginJs": "",
         "tag": "全本小说①"
     },
     {
@@ -24261,6 +24261,7 @@
             "replaceRegex": ""
         },
         "key": "https://www.quanbentxt.net/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.novelslistss@tag.li||id.maininfo",
             "name": "class.s2@tag.a@text||id.info@h1@text",
@@ -24298,7 +24299,6 @@
             "content": "id.content@html##全本小说网.*最新章节！|全本小说网.*最快更新|最新章节！|一秒记住.*免费阅读！|.*第.*章.*|笔趣阁.*最快更新.*",
             "replaceRegex": ""
         },
-        "loginJs": "",
         "tag": "全本小说②"
     },
     {
@@ -24499,6 +24499,7 @@
             "replaceRegex": ""
         },
         "key": "https://www.bqg6.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.novelslistss@tag.li||id.maininfo",
             "name": "class.s2@tag.a@text||id.info@h1@text",
@@ -24536,7 +24537,6 @@
             "content": "id.content@html##全本小说网.*最新章节！|全本小说网.*最快更新|最新章节！|一秒记住.*免费阅读！|.*第.*章.*|笔趣阁.*最快更新.*",
             "replaceRegex": ""
         },
-        "loginJs": "",
         "tag": "笔趣阁①"
     },
     {
@@ -24591,6 +24591,7 @@
             "imageStyle": "0"
         },
         "key": "https://www.biqukun.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tag.tr!0",
             "name": "tag.td.0@tag.a.0@text",
@@ -24625,7 +24626,6 @@
             "content": "id.content@html",
             "imageStyle": "0"
         },
-        "loginJs": "",
         "tag": "笔趣阁④"
     },
     {
@@ -24684,6 +24684,7 @@
             "content": "id.htmlContent@html##一秒记住.*无弹窗免费阅读！|笔趣阁.*最新章节！"
         },
         "key": "http://www.bqg24.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tag.tr",
             "name": "tag.td.0@tag.a@text##\\（+.*",
@@ -24722,7 +24723,6 @@
         "contentRule": {
             "content": "id.htmlContent@html##一秒记住.*无弹窗免费阅读！|笔趣阁.*最新章节！"
         },
-        "loginJs": "",
         "tag": "笔趣阁⑤"
     },
     {
@@ -24781,6 +24781,7 @@
             "replaceRegex": ""
         },
         "key": "http://www.bqg36.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.novelslistss@tag.li||id.maininfo",
             "name": "class.s2@tag.a@text||id.info@h1@text",
@@ -24818,7 +24819,6 @@
             "content": "id.content@html##全本小说网.*最新章节！|全本小说网.*最快更新|最新章节！|一秒记住.*免费阅读！|.*第.*章.*|笔趣阁.*最快更新.*",
             "replaceRegex": ""
         },
-        "loginJs": "",
         "tag": "笔趣阁⑦"
     },
     {
@@ -24877,6 +24877,7 @@
             "content": "id.content@html##一秒记住.*无弹窗免费阅读！|笔趣阁.*最新章节！"
         },
         "key": "https://www.bqg5.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tag.tr",
             "name": "tag.td.0@tag.a@text##\\（+.*",
@@ -24915,7 +24916,6 @@
         "contentRule": {
             "content": "id.content@html##一秒记住.*无弹窗免费阅读！|笔趣阁.*最新章节！"
         },
-        "loginJs": "",
         "tag": "笔趣阁⑧"
     },
     {
@@ -24974,6 +24974,7 @@
             "replaceRegex": ""
         },
         "key": "https://www.bqg1.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.novelslistss@tag.li||id.maininfo",
             "name": "class.s2@tag.a@text||id.info@h1@text",
@@ -25011,7 +25012,6 @@
             "content": "id.content@html##全本小说网.*最新章节！|全本小说网.*最快更新|最新章节！|一秒记住.*免费阅读！|.*第.*章.*|笔趣阁.*最快更新.*",
             "replaceRegex": ""
         },
-        "loginJs": "",
         "tag": "笔趣阁⑨"
     },
     {
@@ -25496,6 +25496,7 @@
             "content": "id.content@html##笔趣阁.*最新章节！|最快更新.*最新章节！|最新网址.*com"
         },
         "key": "http://www.xinbqg.org/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tag.tr!0",
             "name": "tag.td.0@tag.a@text",
@@ -25534,7 +25535,6 @@
         "contentRule": {
             "content": "id.content@html##笔趣阁.*最新章节！|最快更新.*最新章节！|最新网址.*com"
         },
-        "loginJs": "",
         "tag": "笔趣阁㉒"
     },
     {
@@ -25729,6 +25729,7 @@
             "content": "class.txtnav@textNodes"
         },
         "key": "https://www.69shu.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.newbox@li",
             "name": "h3@a@text",
@@ -25761,7 +25762,6 @@
         "contentRule": {
             "content": "class.txtnav@textNodes"
         },
-        "loginJs": "",
         "tag": "69书吧①"
     },
     {
@@ -25820,6 +25820,7 @@
             "replaceRegex": ""
         },
         "key": "https://www.liujiuzw.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.novelslistss@tag.li||id.maininfo",
             "name": "class.s2@tag.a@text||id.info@h1@text",
@@ -25857,7 +25858,6 @@
             "content": "id.content@html##全本小说网.*最新章节！|全本小说网.*最快更新|最新章节！|一秒记住.*免费阅读！|.*第.*章.*|69中文网.*最快更新.*|手机用户请.*更优质的阅读体验。",
             "replaceRegex": ""
         },
-        "loginJs": "",
         "tag": "六九中文"
     },
     {
@@ -26060,6 +26060,7 @@
             "content": "id.content@html##看小说,去书趣阁.*阅读环境好.|http.*html|请记住本书.*com|thu.*2013|最新网址.*la"
         },
         "key": "https://www.ishuquge.la/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.bookbox",
             "name": "h4@tag.a@text",
@@ -26097,7 +26098,6 @@
         "contentRule": {
             "content": "id.content@html##看小说,去书趣阁.*阅读环境好.|http.*html|请记住本书.*com|thu.*2013|最新网址.*la"
         },
-        "loginJs": "",
         "tag": "书趣阁"
     },
     {
@@ -26165,6 +26165,7 @@
             "sourceRegex": ""
         },
         "key": "https://www.ixuanshu.net/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "id.content@tag.tr!0",
             "name": "tag.td.0@tag.a.0@text",
@@ -26211,7 +26212,6 @@
             "webJs": "",
             "sourceRegex": ""
         },
-        "loginJs": "",
         "tag": "选书网"
     },
     {
@@ -26266,6 +26266,7 @@
             "content": "id.content@html##推荐.*新书.*|手机用户.*阅读体验。"
         },
         "key": "https://www.tycqzw.la/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tag.tr!0",
             "name": "class.even.0@tag.a.0@text",
@@ -26300,7 +26301,6 @@
         "contentRule": {
             "content": "id.content@html##推荐.*新书.*|手机用户.*阅读体验。"
         },
-        "loginJs": "",
         "tag": "天域小说网"
     },
     {
@@ -26358,6 +26358,7 @@
             "content": "id.content@html##恋上你看书网.*最新章节！|uu看书.*com|请记住本书首发域名\\：\\。|手机版更新最快网址："
         },
         "key": "https://www.630book.io/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tag.tr",
             "name": "tag.td.0@tag.a@text",
@@ -26395,7 +26396,6 @@
         "contentRule": {
             "content": "id.content@html##恋上你看书网.*最新章节！|uu看书.*com|请记住本书首发域名\\：\\。|手机版更新最快网址："
         },
-        "loginJs": "",
         "tag": "恋上你看书"
     },
     {
@@ -26456,6 +26456,7 @@
             "replaceRegex": ""
         },
         "key": "https://www.juzixs.vip/",
+        "loginJs": "https://m.juzixs.vip/search.php",
         "searchRule": {
             "bookList": "class.bookbox",
             "name": "tag.h4@tag.a@a@text##\\（.*|\\(.*|免费阅读|全文.*阅读|最新章节|小说|笔趣阁",
@@ -26495,7 +26496,6 @@
             "nextContentUrl": "id.pt_next@href",
             "replaceRegex": ""
         },
-        "loginJs": "https://m.juzixs.vip/search.php",
         "tag": "文学迷"
     },
     {
@@ -26547,6 +26547,7 @@
             "content": "class.page-content@textNodes##免费小说，无弹窗小说网，txt下载，请记住蚂蚁阅读网www.xmayitxt.com|\\*\\*\\*|一秒记住.*免费读！"
         },
         "key": "http://www.xmayitxt.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.BOX@tag.tr!0",
             "name": "tag.td.2@text",
@@ -26578,7 +26579,6 @@
         "contentRule": {
             "content": "class.page-content@textNodes##免费小说，无弹窗小说网，txt下载，请记住蚂蚁阅读网www.xmayitxt.com|\\*\\*\\*|一秒记住.*免费读！"
         },
-        "loginJs": "",
         "tag": "蚂蚁阅读"
     },
     {
@@ -26640,6 +26640,7 @@
             "replaceRegex": "<js>\ni = [\"%uE800\",\"%uE801\",\"%uE802\",\"%uE803\",\"%uE804\",\"%uE805\",\"%uE806\",\"%uE807\",\"%uE808\",\"%uE809\",\"%uE80A\",\"%uE80B\",\"%uE80C\",\"%uE80D\",\"%uE80E\",\"%uE80F\",\"%uE810\",\"%uE811\",\"%uE812\",\"%uE813\",\"%uE814\",\"%uE815\",\"%uE816\",\"%uE817\",\"%uE818\",\"%uE819\",\"%uE81A\",\"%uE81B\",\"%uE81C\",\"%uE81D\",\"%uE81E\",\"%uE81F\",\"%uE820\",\"%uE821\",\"%uE822\",\"%uE823\",\"%uE824\",\"%uE825\",\"%uE826\",\"%uE827\",\"%uE828\",\"%uE829\",\"%uE82A\",\"%uE82B\",\"%uE82C\",\"%uE82D\",\"%uE82E\",\"%uE82F\",\"%uE830\",\"%uE831\",\"%uE832\",\"%uE833\",\"%uE834\",\"%uE835\",\"%uE836\",\"%uE837\",\"%uE838\",\"%uE839\",\"%uE83A\",\"%uE83B\",\"%uE83C\",\"%uE83D\",\"%uE83E\",\"%uE83F\",\"%uE840\",\"%uE841\",\"%uE842\",\"%uE843\",\"%uE844\",\"%uE845\",\"%uE846\",\"%uE847\",\"%uE848\",\"%uE849\",\"%uE84A\",\"%uE84B\",\"%uE84C\",\"%uE84D\",\"%uE84E\",\"%uE84F\",\"%uE850\",\"%uE851\",\"%uE852\",\"%uE853\",\"%uE854\",\"%uE855\",\"%uE856\",\"%uE857\",\"%uE858\",\"%uE859\",\"%uE85A\",\"%uE85B\",\"%uE85C\",\"%uE85D\",\"%uE85E\",\"%uE85F\",\"%uE860\",\"%uE861\",\"%uE862\",\"%uE863\"];\n\nz = \"的一是了我不人在他有这个上们来到时大地为子中你说生国年着就那和要她出也得里后自以会家可下而过天去能对小多然于心学么之都好看起发当没成只如事把还用第样道想作种开美乳阴液茎欲呻肉交性胸私穴淫臀舔射脱裸骚唇\"\nhtml = escape(result);\nfunction ti(html,i,z){\n\treg = new RegExp(i,'g');\n\treturn html.replace(reg,z);\n\t}\nfor(x in i){\n\thtml = ti(html,i[x],z[x])\n\t}\nunescape(html)\n</js>\n##\\s*（本章未完）\\s*"
         },
         "key": "https://www.yodu.org",
+        "loginJs": "https://www.yodu.org/userdetail.php",
         "searchRule": {
             "bookList": "id.hism",
             "name": "h3@text",
@@ -26680,7 +26681,6 @@
             "sourceRegex": "",
             "replaceRegex": "<js>\ni = [\"%uE800\",\"%uE801\",\"%uE802\",\"%uE803\",\"%uE804\",\"%uE805\",\"%uE806\",\"%uE807\",\"%uE808\",\"%uE809\",\"%uE80A\",\"%uE80B\",\"%uE80C\",\"%uE80D\",\"%uE80E\",\"%uE80F\",\"%uE810\",\"%uE811\",\"%uE812\",\"%uE813\",\"%uE814\",\"%uE815\",\"%uE816\",\"%uE817\",\"%uE818\",\"%uE819\",\"%uE81A\",\"%uE81B\",\"%uE81C\",\"%uE81D\",\"%uE81E\",\"%uE81F\",\"%uE820\",\"%uE821\",\"%uE822\",\"%uE823\",\"%uE824\",\"%uE825\",\"%uE826\",\"%uE827\",\"%uE828\",\"%uE829\",\"%uE82A\",\"%uE82B\",\"%uE82C\",\"%uE82D\",\"%uE82E\",\"%uE82F\",\"%uE830\",\"%uE831\",\"%uE832\",\"%uE833\",\"%uE834\",\"%uE835\",\"%uE836\",\"%uE837\",\"%uE838\",\"%uE839\",\"%uE83A\",\"%uE83B\",\"%uE83C\",\"%uE83D\",\"%uE83E\",\"%uE83F\",\"%uE840\",\"%uE841\",\"%uE842\",\"%uE843\",\"%uE844\",\"%uE845\",\"%uE846\",\"%uE847\",\"%uE848\",\"%uE849\",\"%uE84A\",\"%uE84B\",\"%uE84C\",\"%uE84D\",\"%uE84E\",\"%uE84F\",\"%uE850\",\"%uE851\",\"%uE852\",\"%uE853\",\"%uE854\",\"%uE855\",\"%uE856\",\"%uE857\",\"%uE858\",\"%uE859\",\"%uE85A\",\"%uE85B\",\"%uE85C\",\"%uE85D\",\"%uE85E\",\"%uE85F\",\"%uE860\",\"%uE861\",\"%uE862\",\"%uE863\"];\n\nz = \"的一是了我不人在他有这个上们来到时大地为子中你说生国年着就那和要她出也得里后自以会家可下而过天去能对小多然于心学么之都好看起发当没成只如事把还用第样道想作种开美乳阴液茎欲呻肉交性胸私穴淫臀舔射脱裸骚唇\"\nhtml = escape(result);\nfunction ti(html,i,z){\n\treg = new RegExp(i,'g');\n\treturn html.replace(reg,z);\n\t}\nfor(x in i){\n\thtml = ti(html,i[x],z[x])\n\t}\nunescape(html)\n</js>\n##\\s*（本章未完）\\s*"
         },
-        "loginJs": "https://www.yodu.org/userdetail.php",
         "tag": "📚 有度中文"
     },
     {
@@ -26738,6 +26738,7 @@
             "content": "id.content@html##飘天文学.*最新章节！|【看书领红包】关注.*现金红包！"
         },
         "key": "https://www.piaotian.so/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tag.tr",
             "name": "tag.td.0@tag.a@text",
@@ -26775,7 +26776,6 @@
         "contentRule": {
             "content": "id.content@html##飘天文学.*最新章节！|【看书领红包】关注.*现金红包！"
         },
-        "loginJs": "",
         "tag": "飘天文学"
     },
     {
@@ -26834,6 +26834,7 @@
             "content": "id.content@html##请记住本书首发.*net"
         },
         "key": "http://www.99mk.org/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.bookbox",
             "name": "h4@a@text",
@@ -26871,7 +26872,6 @@
         "contentRule": {
             "content": "id.content@html##请记住本书首发.*net"
         },
-        "loginJs": "",
         "tag": "鸟书网"
     },
     {
@@ -27022,6 +27022,7 @@
             "content": "id.htmlContent@html"
         },
         "key": "http://www.biquw.info/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.toplist@li",
             "name": "class.s1@a@text",
@@ -27059,7 +27060,6 @@
         "contentRule": {
             "content": "id.htmlContent@html"
         },
-        "loginJs": "",
         "tag": "笔趣网"
     },
     {
@@ -27124,6 +27124,7 @@
             "imageStyle": "0"
         },
         "key": "https://m.x23qb.com",
+        "loginJs": "https://m.x23qb.com/login.php?jumpurl=https%3A%2F%2Fm.x23qb.com%2F",
         "searchRule": {
             "bookList": "@css:#sitebox>dl",
             "name": "@css:h3>a@text",
@@ -27167,7 +27168,6 @@
             "replaceRegex": "##铅笔小说|23qb.net|\\s*（继续下一页）\\s*|.*第.*章.*\\s|23qb.com",
             "imageStyle": "0"
         },
-        "loginJs": "https://m.x23qb.com/login.php?jumpurl=https%3A%2F%2Fm.x23qb.com%2F",
         "tag": "铅笔小说"
     },
     {
@@ -27226,6 +27226,7 @@
             "content": "id.content@html##最新网址.*la"
         },
         "key": "https://www.00shu.la/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tr!0",
             "name": "tag.td.0@a@text",
@@ -27264,7 +27265,6 @@
         "contentRule": {
             "content": "id.content@html##最新网址.*la"
         },
-        "loginJs": "",
         "tag": "零零小说"
     },
     {
@@ -27317,6 +27317,7 @@
             "nextContentUrl": "text.下一页@href"
         },
         "key": "https://www.27k.net/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.newbox@li||id.article_list_content@li",
             "name": "h3@text",
@@ -27349,7 +27350,6 @@
             "content": "class.txtnav@p@html##网站地址统一.*阅读记录可.*抱歉....|使用默认浏览.*添加到主屏幕哦~",
             "nextContentUrl": "text.下一页@href"
         },
-        "loginJs": "",
         "tag": "乐阅读"
     },
     {
@@ -27394,6 +27394,7 @@
             "content": "id.content@textNodes"
         },
         "key": "http://www.aidusk.info/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.block",
             "name": "h2@a@text",
@@ -27419,7 +27420,6 @@
         "contentRule": {
             "content": "id.content@textNodes"
         },
-        "loginJs": "",
         "tag": "求书网"
     },
     {
@@ -27478,6 +27478,7 @@
             "content": "id.content@html##一秒记住.*无弹窗免费阅读！|四三中文.*最新章节！"
         },
         "key": "https://www.zw43.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tag.tr",
             "name": "tag.td.0@tag.a@text##\\（+.*",
@@ -27516,7 +27517,6 @@
         "contentRule": {
             "content": "id.content@html##一秒记住.*无弹窗免费阅读！|四三中文.*最新章节！"
         },
-        "loginJs": "",
         "tag": "四三中文"
     },
     {
@@ -27736,6 +27736,7 @@
             "imageStyle": "0"
         },
         "key": "https://www.31xs.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "id.bookcase_list@tag.tr",
             "name": "tag.td.1@tag.a@text",
@@ -27774,7 +27775,6 @@
             "content": "id.content@p@html##加入书签|.*咪.*咪.*阅.*读.*|www.*com|【目前用下来.*换源App】|【稳定运行多年的小说.*org】",
             "imageStyle": "0"
         },
-        "loginJs": "",
         "tag": "三一小说"
     },
     {
@@ -27827,6 +27827,7 @@
             "nextContentUrl": ""
         },
         "key": "http://www.97mv.cn/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.newbox@li||id.article_list_content@li",
             "name": "h3@text",
@@ -27859,7 +27860,6 @@
             "content": "class.txtnav@p@html##网站地址统一.*阅读记录可.*抱歉....|使用默认浏览.*添加到主屏幕哦~",
             "nextContentUrl": ""
         },
-        "loginJs": "",
         "tag": "趣书网"
     },
     {
@@ -27915,6 +27915,7 @@
             "imageStyle": ""
         },
         "key": "https://www.biqusk.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tag.tr!0",
             "name": "tag.td.0@tag.a.0@text",
@@ -27950,7 +27951,6 @@
             "content": "id.content@textNodes##一秒記.*小說閱讀。|手机用户请.*更优质的阅读体验。",
             "imageStyle": ""
         },
-        "loginJs": "",
         "tag": "必去书库"
     },
     {
@@ -28010,6 +28010,7 @@
             "nextContentUrl": "text.下一章@href"
         },
         "key": "https://www.luoqiu.cc/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tag.tr",
             "name": "tag.td.0@tag.a@text##\\（+.*",
@@ -28049,7 +28050,6 @@
             "content": "id.content@html##一秒记住.*无弹窗免费阅读！|笔趣阁.*最新章节！",
             "nextContentUrl": "text.下一章@href"
         },
-        "loginJs": "",
         "tag": "落秋中文"
     },
     {
@@ -28108,6 +28108,7 @@
             "replaceRegex": ""
         },
         "key": "https://wujixsw.info/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.novelslist2@tag.li!0",
             "name": "class.s2@tag.a@text",
@@ -28145,7 +28146,6 @@
             "content": "id.content@textNodes##全本小说网.*最新章节！|全本小说网.*最快更新|最新章节！|一秒记住.*免费阅读！|.*第.*章.*|笔趣阁.*最快更新.*",
             "replaceRegex": ""
         },
-        "loginJs": "",
         "tag": "无极小说"
     },
     {
@@ -28204,6 +28204,7 @@
             "replaceRegex": ""
         },
         "key": "https://www.wenxuesk.net/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.search-list@tag.li!0",
             "name": "class.s2@tag.a@text",
@@ -28241,7 +28242,6 @@
             "content": "id.content@html##全本小说网.*最新章节！|全本小说网.*最快更新|最新章节！|一秒记住.*免费阅读！|.*第.*章.*|笔趣阁.*最快更新.*",
             "replaceRegex": ""
         },
-        "loginJs": "",
         "tag": "无限小说"
     },
     {
@@ -28297,6 +28297,7 @@
             "imageStyle": ""
         },
         "key": "https://www.ibiquges.org/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tag.tr!0",
             "name": "tag.td.0@tag.a.0@text",
@@ -28332,7 +28333,6 @@
             "content": "id.content@textNodes",
             "imageStyle": ""
         },
-        "loginJs": "",
         "tag": "香书小说"
     },
     {
@@ -28392,6 +28392,7 @@
             "content": "id.content@html"
         },
         "key": "http://www.liudatxt.net/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "id.sitembox@dl",
             "name": "h3@a@text",
@@ -28430,7 +28431,6 @@
         "contentRule": {
             "content": "id.content@html"
         },
-        "loginJs": "",
         "tag": "溜达小说"
     },
     {
@@ -29057,6 +29057,7 @@
             "content": "id.content@html##笔趣阁.*最新章节！|最快更新.*最新章节！"
         },
         "key": "http://www.biquge5200.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tag.tr",
             "name": "tag.td.0@tag.a@text",
@@ -29095,7 +29096,6 @@
         "contentRule": {
             "content": "id.content@html##笔趣阁.*最新章节！|最快更新.*最新章节！"
         },
-        "loginJs": "",
         "tag": "笔趣阁㉘"
     },
     {
@@ -29226,6 +29226,7 @@
             "replaceRegex": "##一秒记住.*无弹窗免费阅读！|全免小说.*最新章节！|\\(记住本站网址.*com\\)|\\【讲真，最近一直用野果阅.*安卓苹果均可。\\】"
         },
         "key": "https://www.quanmianxs.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tag.tr!0",
             "name": "tag.td.0@tag.a@text##\\（+.*",
@@ -29265,7 +29266,6 @@
             "content": "id.content@html",
             "replaceRegex": "##一秒记住.*无弹窗免费阅读！|全免小说.*最新章节！|\\(记住本站网址.*com\\)|\\【讲真，最近一直用野果阅.*安卓苹果均可。\\】"
         },
-        "loginJs": "",
         "tag": "全免小说"
     },
     {
@@ -29325,6 +29325,7 @@
             "content": "id.content@html##一秒记住.*无弹窗免费阅读！|爱尚小说网.*最新章节！"
         },
         "key": "http://www.aslwx.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tag.tr||tag.html",
             "name": "tag.td.0@tag.a@text||[property=og:novel:book_name]@content##\\（.*|\\(.*|免费阅读|全文.*阅读|最新章节|小说|笔趣阁|免费.*",
@@ -29364,7 +29365,6 @@
         "contentRule": {
             "content": "id.content@html##一秒记住.*无弹窗免费阅读！|爱尚小说网.*最新章节！"
         },
-        "loginJs": "",
         "tag": "爱尚小说"
     },
     {
@@ -29425,6 +29425,7 @@
             "content": "id.ChapterContents@textNodes##一秒记住.*无弹窗免费阅读！|txt下载地址：|手机阅读："
         },
         "key": "http://www.77shuku.net/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.BOX@tag.tr!0||tag.html",
             "name": "tag.td.2@tag.a@text||[property=og:novel:book_name]@content##\\（.*|\\(.*|免费阅读|全文.*阅读|最新章节|小说|笔趣阁|免费.*",
@@ -29465,7 +29466,6 @@
         "contentRule": {
             "content": "id.ChapterContents@textNodes##一秒记住.*无弹窗免费阅读！|txt下载地址：|手机阅读："
         },
-        "loginJs": "",
         "tag": "77读书"
     },
     {
@@ -29526,6 +29526,7 @@
             "replaceRegex": "##\\(记住本.*com\\)|您可以在百度.*查找最新章节！"
         },
         "key": "https://www.wanbenxs.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tag.tr!0||tag.html",
             "name": "tag.td.0@tag.a@text||[property=og:novel:book_name]@content##\\（.*|\\(.*|免费阅读|全文.*阅读|最新章节|小说|笔趣阁|免费.*",
@@ -29566,7 +29567,6 @@
             "content": "id.content@html##一秒记住.*无弹窗免费阅读！|完本小说.*最新章节！",
             "replaceRegex": "##\\(记住本.*com\\)|您可以在百度.*查找最新章节！"
         },
-        "loginJs": "",
         "tag": "完本小说"
     },
     {
@@ -29770,6 +29770,7 @@
             "replaceRegex": "##\\(记住本.*com\\)|您可以在百度.*查找最新章节！"
         },
         "key": "https://www.biquxs.me/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.grid@tag.tr!0||tag.html",
             "name": "tag.td.0@tag.a@text||[property=og:novel:book_name]@content##\\（.*|\\(.*|免费阅读|全文.*阅读|最新章节|小说|笔趣阁|免费.*",
@@ -29810,7 +29811,6 @@
             "content": "id.acontent@textNodes",
             "replaceRegex": "##\\(记住本.*com\\)|您可以在百度.*查找最新章节！"
         },
-        "loginJs": "",
         "tag": "必读小说"
     },
     {
@@ -29943,6 +29943,7 @@
             "imageStyle": "0"
         },
         "key": "https://www.ibookben.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.lblr@dl",
             "name": "tag.dt.0@a@text##《|》",
@@ -29984,7 +29985,6 @@
             "nextContentUrl": "text.下一页@href",
             "imageStyle": "0"
         },
-        "loginJs": "",
         "tag": "书本网"
     },
     {
@@ -30179,6 +30179,7 @@
             "content": "class.txtnav@textNodes"
         },
         "key": "https://www.69shuba.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.newbox@li",
             "name": "h3@a@text",
@@ -30211,7 +30212,6 @@
         "contentRule": {
             "content": "class.txtnav@textNodes"
         },
-        "loginJs": "",
         "tag": "69书吧③"
     },
     {
@@ -30270,6 +30270,7 @@
             "content": "class.page-content@html"
         },
         "key": "http://www.jingzhi5.com/",
+        "loginJs": "http://www.jingzhi5.com/?s=login&a=index",
         "searchRule": {
             "bookList": "class.works-list.0@li",
             "name": "class.search-info@tag.a.0@text",
@@ -30309,7 +30310,6 @@
         "contentRule": {
             "content": "class.page-content@html"
         },
-        "loginJs": "http://www.jingzhi5.com/?s=login&a=index",
         "tag": "经致文学💰"
     },
     {
@@ -30359,6 +30359,7 @@
             "content": "id.j_content@html"
         },
         "key": "http://www.bailizw.com/",
+        "loginJs": "http://www.bailizw.com/account/login",
         "searchRule": {
             "bookList": "class.listboxw@dl||class.secd-rank-list",
             "name": "tag.dd.0@tag.a.0@text",
@@ -30388,7 +30389,6 @@
         "contentRule": {
             "content": "id.j_content@html"
         },
-        "loginJs": "http://www.bailizw.com/account/login",
         "tag": "百里中文💰"
     },
     {
@@ -30457,6 +30457,7 @@
             "imageStyle": "0"
         },
         "key": "https://www.heiyan.com",
+        "loginJs": "https://www.heiyan.com/accounts/login?backUrl=/",
         "searchRule": {
             "bookList": "$.data.content[*]",
             "name": "$.name##<.*?>",
@@ -30504,7 +30505,6 @@
             "sourceRegex": "",
             "imageStyle": "0"
         },
-        "loginJs": "https://www.heiyan.com/accounts/login?backUrl=/",
         "tag": "黑岩阅读💰"
     },
     {
@@ -30573,6 +30573,7 @@
             "imageStyle": "0"
         },
         "key": "https://www.qidian.com/",
+        "loginJs": "https://passport.yuewen.com/yuewen.html",
         "searchRule": {
             "bookList": ".res-book-item",
             "name": "h3 a@text<js>var 离=['replace','trim'];(function(秋,苁){var 草=function(扬){while(--扬){秋['push'](秋['shift']());}};草(++苁);}(离,0x1a2));var 秋=function(莲,苏){莲=莲-0x0;var 苁=离[莲];return 苁;};String(result)[秋('0x0')](/^\\s*《|》\\s*$|TXT下载.*/gi,'')[秋('0x1')]();</js>",
@@ -30620,7 +30621,6 @@
             "sourceRegex": "",
             "imageStyle": "0"
         },
-        "loginJs": "https://passport.yuewen.com/yuewen.html",
         "tag": "起点中文网💰"
     },
     {
@@ -30675,6 +30675,7 @@
             "content": "data.content"
         },
         "key": "http://app2.motie.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "data.bookList",
             "name": "name",
@@ -30708,7 +30709,6 @@
         "contentRule": {
             "content": "data.content"
         },
-        "loginJs": "",
         "tag": "磨铁中文💰"
     },
     {
@@ -30950,6 +30950,7 @@
             "content": "id.text@html||class.msg@html"
         },
         "key": "http://api.ieasou.com/",
+        "loginJs": "https://book.easou.com/ta/login.m?backUrl=%2Fta%2Findex.m",
         "searchRule": {
             "bookList": "$.[*]",
             "name": "$.novelName@put:{gid:enid}",
@@ -30992,7 +30993,6 @@
         "contentRule": {
             "content": "id.text@html||class.msg@html"
         },
-        "loginJs": "https://book.easou.com/ta/login.m?backUrl=%2Fta%2Findex.m",
         "tag": "宜搜小说💰"
     },
     {
@@ -31307,6 +31307,7 @@
             "replaceRegex": ""
         },
         "key": "https://m.ysts.cc/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "$.[*]",
             "name": "$..name##\\s.*",
@@ -31346,7 +31347,6 @@
             "sourceRegex": ".*\\.(mp3|m4a).*",
             "replaceRegex": ""
         },
-        "loginJs": "",
         "tag": "有声听书网"
     },
     {
@@ -32097,6 +32097,7 @@
             "nextContentUrl": "@js:a=baseUrl.match(/pg=(\\d+)/)[1];\na&&a<{{$.result.pagecount}}?baseUrl.replace(/pg=.+/,'pg='+(Number(a)+1)):''"
         },
         "key": "https://anduril.xmkanshu.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "$.result.books",
             "name": "$.book_name##\\（.*|\\）",
@@ -32141,7 +32142,6 @@
             "content": "{{$.result.content}}",
             "nextContentUrl": "@js:a=baseUrl.match(/pg=(\\d+)/)[1];\na&&a<{{$.result.pagecount}}?baseUrl.replace(/pg=.+/,'pg='+(Number(a)+1)):''"
         },
-        "loginJs": "",
         "tag": "⭐ 熊猫看书"
     },
     {
@@ -33682,6 +33682,7 @@
             "content": "id.htmlContent@html"
         },
         "key": "http://www.biquw.la",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".toplist@li",
             "name": ".s1@text",
@@ -33719,7 +33720,6 @@
         "contentRule": {
             "content": "id.htmlContent@html"
         },
-        "loginJs": "",
         "tag": "🎉 必去小说"
     },
     {
@@ -33855,6 +33855,7 @@
             "nextContentUrl": ".page@a@href"
         },
         "key": "https://www.dbxsn.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".table@tbody@tr",
             "name": "a.0@text##《|》",
@@ -33891,7 +33892,6 @@
             "content": "id.cont-body@html  ",
             "nextContentUrl": ".page@a@href"
         },
-        "loginJs": "",
         "tag": "🎉 独步小说"
     },
     {
@@ -34195,6 +34195,7 @@
             "replaceRegex": "##\\&\\#30340记\\;##的@js:result.replace(/插入书签/g,\"\")"
         },
         "key": "https://www.365bok.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".cover@p",
             "name": "a@text",
@@ -34231,7 +34232,6 @@
             "sourceRegex": "",
             "replaceRegex": "##\\&\\#30340记\\;##的@js:result.replace(/插入书签/g,\"\")"
         },
-        "loginJs": "",
         "tag": "🎉 明月中文"
     },
     {
@@ -34380,6 +34380,7 @@
             "imageStyle": ""
         },
         "key": "http://www.mayitxt.org",
+        "loginJs": "",
         "searchRule": {
             "bookList": "tbody@tr!0",
             "name": "a.1@text##全文.*",
@@ -34415,7 +34416,6 @@
             "replaceRegex": "##一秒记住.*|免费小说.*|.本章完.|正在手打中.*|.*蚂蚁阅读.*|.*精华书阁.*|为您提供.*好书签.|.*免费阅读.|\\s*最新网址：.*\\s*",
             "imageStyle": ""
         },
-        "loginJs": "",
         "tag": "🎉 蚂蚁阅读"
     },
     {
@@ -34553,6 +34553,7 @@
             "imageStyle": ""
         },
         "key": "https://www.242xsw.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".pt-recomment-cont||.pt-popular-item",
             "name": "a.1@text",
@@ -34587,7 +34588,6 @@
             "replaceRegex": "##笔趣阁.*|本章未完.*|wＷω.㈤八一㈥0.ＣòΜ|网页版章节.*|.*最新章节。|.*免费阅读。.*|笔.*ｏ|\\&nbp;",
             "imageStyle": ""
         },
-        "loginJs": "",
         "tag": "🎉 二四二网"
     },
     {
@@ -34648,6 +34648,7 @@
             "imageStyle": ""
         },
         "key": "http://www.80zw.la",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".storelistbt5",
             "name": "a.1@text##\\《|\\》.*",
@@ -34689,7 +34690,6 @@
             "replaceRegex": "##求书网.*",
             "imageStyle": ""
         },
-        "loginJs": "",
         "tag": "🎉 八零小说"
     },
     {
@@ -34740,6 +34740,7 @@
             "content": "id.content@p@html"
         },
         "key": "http://www.lewenge.la",
+        "loginJs": "",
         "searchRule": {
             "bookList": "id.alistbox",
             "name": "a.1@text",
@@ -34771,7 +34772,6 @@
         "contentRule": {
             "content": "id.content@p@html"
         },
-        "loginJs": "",
         "tag": "🎉 乐文阁网"
     },
     {
@@ -34914,6 +34914,7 @@
             "imageStyle": ""
         },
         "key": "http://www.aixiashu.info",
+        "loginJs": "",
         "searchRule": {
             "bookList": "tbody@tr!0",
             "name": "td.0@text",
@@ -34951,7 +34952,6 @@
             "content": "id.content@textNodes",
             "imageStyle": ""
         },
-        "loginJs": "",
         "tag": "🎉 爱下书网"
     },
     {
@@ -35096,6 +35096,7 @@
             "imageStyle": "0"
         },
         "key": "https://www.shoujix.com",
+        "loginJs": "https://www.shoujix.com",
         "searchRule": {
             "bookList": "class.novel-item",
             "name": "tag.img.0@alt",
@@ -35126,7 +35127,6 @@
             "content": "id.zjny.0@html",
             "imageStyle": "0"
         },
-        "loginJs": "https://www.shoujix.com",
         "tag": "手机小说"
     },
     {
@@ -35765,6 +35765,7 @@
             "imageStyle": ""
         },
         "key": "http://www.jjjjxs.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".searchTopic",
             "name": "a@text",
@@ -35802,7 +35803,6 @@
             "content": "id.view_content_txt@html",
             "imageStyle": ""
         },
-        "loginJs": "",
         "tag": "💐 爱久久网"
     },
     {
@@ -35851,6 +35851,7 @@
             "content": ".content@textNodes"
         },
         "key": "http://www.yqk.net",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".left@li",
             "name": "a.1@text",
@@ -35880,7 +35881,6 @@
         "contentRule": {
             "content": ".content@textNodes"
         },
-        "loginJs": "",
         "tag": "💐 言情小说"
     },
     {
@@ -35933,6 +35933,7 @@
             "replaceRegex": "<js>result.replace(/b近/,'逼近').replace(/cH0U/,'抽').replace(/r0U/,'肉').replace(/lU0/,'裸').replace(/101言情小说/,'')</js>"
         },
         "key": "https://www.txtxs101.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "<js>\nif(result.match(/text=new Array\\(\".*?\"\\)/)){\ncon=\"\"\neval(result.match(/text=new Array\\(\".*?\"\\)/)[0]);\nfor(var i=0;i<text.length;i++){con +=text[i];}con=String(java.base64Decode(con));\nresult=con\n}else{\n\tresult=result\n\t}\n</js>\n.bookbox||.sf-grid@tbody@tr",
             "name": "a.0@text",
@@ -35965,7 +35966,6 @@
             "content": "<js>\nif(result.match(/text=new Array\\(\".*?\"\\)/)){\ncon=\"\"\neval(result.match(/text=new Array\\(\".*?\"\\)/)[0]);\nfor(var i=0;i<text.length;i++){con +=text[i];}con=String(java.base64Decode(con));\nresult=con\n}else{\n\tresult=result\n\t}\n</js>\nid.content@textNodes",
             "replaceRegex": "<js>result.replace(/b近/,'逼近').replace(/cH0U/,'抽').replace(/r0U/,'肉').replace(/lU0/,'裸').replace(/101言情小说/,'')</js>"
         },
-        "loginJs": "",
         "tag": "💐 一百零一"
     },
     {
@@ -36020,6 +36020,7 @@
             "content": "id.BookText@textNodes"
         },
         "key": "http://www.3yt.la",
+        "loginJs": "",
         "searchRule": {
             "bookList": "tbody@tr",
             "name": "td.1@text",
@@ -36055,7 +36056,6 @@
         "contentRule": {
             "content": "id.BookText@textNodes"
         },
-        "loginJs": "",
         "tag": "💐 若雨中文"
     },
     {
@@ -36479,6 +36479,7 @@
             "replaceRegex": "##第.*章.*|\\s*喜欢.*更新速度最快。\\s*|\\s*.*最新章节！\\s*|\\s*本站不支持.*畅读服务。\\s*|\\(\\)"
         },
         "key": "https://m.d9book.net",
+        "loginJs": "",
         "searchRule": {
             "bookList": ".SHsectionThree-middle@p",
             "name": "a.1@text",
@@ -36517,7 +36518,6 @@
             "nextContentUrl": "id.pb_next@href##$##,{'webView': true}",
             "replaceRegex": "##第.*章.*|\\s*喜欢.*更新速度最快。\\s*|\\s*.*最新章节！\\s*|\\s*本站不支持.*畅读服务。\\s*|\\(\\)"
         },
-        "loginJs": "",
         "tag": "💠 第九中文"
     },
     {
@@ -36661,6 +36661,7 @@
             "imageStyle": ""
         },
         "key": "http://www.xuanyge.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "id.sitebox@dl",
             "name": "a.1@text",
@@ -36692,7 +36693,6 @@
             "replaceRegex": "##随机推荐.*|.*精华书阁.*|为您提供.*好书签.|.*免费阅读.|.*最快更新.*|\\(本章未完.*\\)",
             "imageStyle": ""
         },
-        "loginJs": "",
         "tag": "💠 玄幻阁网"
     },
     {
@@ -36747,6 +36747,7 @@
             "replaceRegex": ""
         },
         "key": "http://www.xuanshu.org",
+        "loginJs": "",
         "searchRule": {
             "bookList": "tbody@tr!0",
             "name": "td.0@text",
@@ -36782,7 +36783,6 @@
             "content": "id.content1@textNodes",
             "replaceRegex": ""
         },
-        "loginJs": "",
         "tag": "💠 选书小说"
     },
     {
@@ -37026,6 +37026,7 @@
             "replaceRegex": "##最新网址：.*"
         },
         "key": "https://www.00shu.la",
+        "loginJs": "",
         "searchRule": {
             "bookList": "tbody@tr!0",
             "name": "a.0@text",
@@ -37064,7 +37065,6 @@
             "content": "id.content@html",
             "replaceRegex": "##最新网址：.*"
         },
-        "loginJs": "",
         "tag": "💠 零零小说"
     },
     {
@@ -37545,6 +37545,7 @@
             "replaceRegex": "##\\.pbtxt."
         },
         "key": "http://www.95dushu.net",
+        "loginJs": "",
         "searchRule": {
             "bookList": "tbody@tr!0",
             "name": "td.0@text",
@@ -37584,7 +37585,6 @@
             "content": "id.content@textNodes",
             "replaceRegex": "##\\.pbtxt."
         },
-        "loginJs": "",
         "tag": "💠 九五书包"
     },
     {
@@ -38138,6 +38138,7 @@
             "content": "<js>\nlet cid = java.hexDecodeToString(result);\neval(String(source.loginUrl));\nlet genreValue = JSON.parse(java.ajax(book.bookUrl)).data[0].genre;\nif (genreValue === '4') {\n  option = '&tone_id=0';\n}\njava.get(source.bookSourceUrl+'/content?item_id='+cid+option+'&key='+Map('密钥'),{\"Content-Type\": \"application/json\",\"Accept\":\"application/json, text/plain, */*\"}).body()\n</js>\n$.data.content"
         },
         "key": "https://fqapi.komr.cn",
+        "loginJs": "// 音色设置，以及链接\n\nfunction login() {}\n\nfunction zs(zs) {\njava.startBrowserAwait(source.bookSourceUrl+'/static/img/z.png',\"喝杯咖啡\");\n}\n\nfunction my(my) {\njava.startBrowserAwait(source.bookSourceUrl+'/key',\"获取密钥\");\n}\n\nfunction Map(e) {\n    var infomap = source.getLoginInfoMap();\n    const value = infomap[e];\n    if (!value) {\n        java.longToast(\"请填写密钥\");\n    }\n    return value;\n}\nvar sz = source.getVariable();\nvar data = [\n    [\"阅读模式\", \"\"],\n    [\"多人发音\", \"&tone_id=51\"],\n    [\"真人发音\", \"&tone_id=0\"],\n    [\"甜美少女\", \"&tone_id=1\"],\n    [\"清亮青叔\", \"&tone_id=2\"],\n    [\"开朗青年\", \"&tone_id=5\"],\n    [\"温柔淑女\", \"&tone_id=6\"],\n]; // 接口数据\n\n// 判断接口是否为空\nif (sz == null || sz == \"\" || isNaN(sz) || sz < 0 || sz > data.length) {\n    sz = 0;\n    source.setVariable(sz);\n    java.toast(data[sz][0]);\n} else {\n    sz = parseInt(sz); // 将sz转换为整数\n}\n\n// 设置保存接口\nfunction set(num) {\n    if (num < 0 || num > data.length) {\n        java.longToast(\"无效的接口编号！\");\n        return;\n    }\n    var show = \"  设置成功\\n当前模式：\";\n    var tips = \"\";\n    var msg = show + data[num][0] + tips;\n    java.longToast(msg);\n    return source.setVariable(num);\n}\n\n\n// 获取接口显示\nfunction get(sz) {\n    if (sz < 0 || sz > data.length) {\n        java.longToast(\"无效的接口编号！\");\n        return;\n    }\n    var show = \"\";\n    return java.longToast(show + data[sz][0]);\n}\n\nvar option = data[sz][1];\noption;",
         "searchRule": {
             "bookList": "$..book_data[0]&&$.data[*]",
             "name": "$.book_name",
@@ -38172,7 +38173,6 @@
         "contentRule": {
             "content": "<js>\nlet cid = java.hexDecodeToString(result);\neval(String(source.loginUrl));\nlet genreValue = JSON.parse(java.ajax(book.bookUrl)).data[0].genre;\nif (genreValue === '4') {\n  option = '&tone_id=0';\n}\njava.get(source.bookSourceUrl+'/content?item_id='+cid+option+'&key='+Map('密钥'),{\"Content-Type\": \"application/json\",\"Accept\":\"application/json, text/plain, */*\"}).body()\n</js>\n$.data.content"
         },
-        "loginJs": "// 音色设置，以及链接\n\nfunction login() {}\n\nfunction zs(zs) {\njava.startBrowserAwait(source.bookSourceUrl+'/static/img/z.png',\"喝杯咖啡\");\n}\n\nfunction my(my) {\njava.startBrowserAwait(source.bookSourceUrl+'/key',\"获取密钥\");\n}\n\nfunction Map(e) {\n    var infomap = source.getLoginInfoMap();\n    const value = infomap[e];\n    if (!value) {\n        java.longToast(\"请填写密钥\");\n    }\n    return value;\n}\nvar sz = source.getVariable();\nvar data = [\n    [\"阅读模式\", \"\"],\n    [\"多人发音\", \"&tone_id=51\"],\n    [\"真人发音\", \"&tone_id=0\"],\n    [\"甜美少女\", \"&tone_id=1\"],\n    [\"清亮青叔\", \"&tone_id=2\"],\n    [\"开朗青年\", \"&tone_id=5\"],\n    [\"温柔淑女\", \"&tone_id=6\"],\n]; // 接口数据\n\n// 判断接口是否为空\nif (sz == null || sz == \"\" || isNaN(sz) || sz < 0 || sz > data.length) {\n    sz = 0;\n    source.setVariable(sz);\n    java.toast(data[sz][0]);\n} else {\n    sz = parseInt(sz); // 将sz转换为整数\n}\n\n// 设置保存接口\nfunction set(num) {\n    if (num < 0 || num > data.length) {\n        java.longToast(\"无效的接口编号！\");\n        return;\n    }\n    var show = \"  设置成功\\n当前模式：\";\n    var tips = \"\";\n    var msg = show + data[num][0] + tips;\n    java.longToast(msg);\n    return source.setVariable(num);\n}\n\n\n// 获取接口显示\nfunction get(sz) {\n    if (sz < 0 || sz > data.length) {\n        java.longToast(\"无效的接口编号！\");\n        return;\n    }\n    var show = \"\";\n    return java.longToast(show + data[sz][0]);\n}\n\nvar option = data[sz][1];\noption;",
         "tag": "番茄小说2"
     },
     {
@@ -38431,6 +38431,7 @@
             "replaceRegex": "##[\\(（]本章完[\\)）]$"
         },
         "key": "https://www.sudugu.co",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.bookbox",
             "name": "tag.a.0@text",
@@ -38471,7 +38472,6 @@
             "nextContentUrl": "//div[@class='prenext']/span/a[text()='下一页']/@href",
             "replaceRegex": "##[\\(（]本章完[\\)）]$"
         },
-        "loginJs": "",
         "tag": "速读谷"
     },
     {
@@ -38791,6 +38791,7 @@
             "replaceRegex": "##\\s+\"\\n|\\s+本章(没|未)完，.*|(\\.\\n)?.*看完记得收藏.*|\\s+\\/\\d+\\/.*|\\s+。：.*|\\s+：。.*|\\s*温馨提示：.*|\\s*\\d{8}"
         },
         "key": "https://m.laikan9.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "<js>\neval(String(source.bookSourceComment))\ntry{\n\tactyzm=result.match(/actyzm\" value=\"([^\"]+)\"/)[1];\n\tbutton=result.match(/button\" value=\"([^\"]+)\"/)[1];\t\n\turl=java.get(\"url\");\n\tcode=String(url).replace(/\\/sscc.*/,'')+\"/member/getcode.asp\";\n\tyzco=source.getVariable();\n\tfunction getOption(str,co){\n  \thed={\"Referer\":url,\"Cookie\":co}\n  \treturn JSON.stringify({\"method\":\"POST\",\n\"charset\":\"gb2312\",\"body\":\"actyzm=\"+actyzm+\"&yzm=\"+str+\"&button=\"+button,\"headers\":hed});\n  }\n  function succes(){\n\t\tyzm=java.getVerificationCode(code);\n\t\turl+=\",\"+getOption(yzm,\"\");\n\t\thm=java.ajax(url);\n\t\tco=java.getCookie(url,\"g3jy9sqo0ws\");\n   source.setVariable(yzm+',g3jy9sqo0ws='+co)\n   return hm;\n  }\n\tif(yzco&&yzco!=''){\n\t\tv=String(yzco).split(',');\n\t\tu=url+\",\"+getOption(v[0],v[1]);\n\t\tresult=java.ajax(u);\n\t\tif(/请输入验证码/.test(result)){\n\t\t\tjava.longToast(\"  ！验证码过期或有误，重新获取  ！\")\n\t\t\tresult=succes();\n\t\t}\n\t}else{result=succes(\"\");}\nresult\n}catch(err){java.log(err);result}\n</js>\n.B",
             "name": "a.1@text",
@@ -38832,7 +38833,6 @@
             "nextContentUrl": "text.下—页@href",
             "replaceRegex": "##\\s+\"\\n|\\s+本章(没|未)完，.*|(\\.\\n)?.*看完记得收藏.*|\\s+\\/\\d+\\/.*|\\s+。：.*|\\s+：。.*|\\s*温馨提示：.*|\\s*\\d{8}"
         },
-        "loginJs": "",
         "tag": "来看文学"
     },
     {
@@ -39134,6 +39134,7 @@
             "content": "$.data.content##「乐兔阅读」全新版.*欢迎下载体验！|如果章节乱码或者更新.*换源阅读！"
         },
         "key": "http://api.jsword.net/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "$.data.list[*]",
             "name": "$.name",
@@ -39175,7 +39176,6 @@
         "contentRule": {
             "content": "$.data.content##「乐兔阅读」全新版.*欢迎下载体验！|如果章节乱码或者更新.*换源阅读！"
         },
-        "loginJs": "",
         "tag": "新乐兔阅读"
     },
     {
@@ -39243,6 +39243,7 @@
             "sourceRegex": ""
         },
         "key": "https://reader.browser.miui.com/v2",
+        "loginJs": "",
         "searchRule": {
             "bookList": "$.related",
             "name": "$.title",
@@ -39289,7 +39290,6 @@
             "webJs": "",
             "sourceRegex": ""
         },
-        "loginJs": "",
         "tag": "小米阅读"
     },
     {
@@ -39767,6 +39767,7 @@
             "content": "$.data.chapter.contentp"
         },
         "key": "http://app.api.bgwxc.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "$.data.list||$.data",
             "name": "$.name",
@@ -39798,7 +39799,6 @@
         "contentRule": {
             "content": "$.data.chapter.contentp"
         },
-        "loginJs": "",
         "tag": "布咕阅读"
     },
     {
@@ -39854,6 +39854,7 @@
             "replaceRegex": ""
         },
         "key": "https://api.midukanshu.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "$.data.*",
             "name": "$.title##（+.*|.*最新章节|\\(+.*",
@@ -39889,7 +39890,6 @@
             "content": "$..content##\\u0010|（未完待续）",
             "replaceRegex": ""
         },
-        "loginJs": "",
         "tag": "米读小说"
     },
     {
@@ -39954,6 +39954,7 @@
             "imageStyle": "0"
         },
         "key": "http://api.17k.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "$.data.lists[*]",
             "name": "$.bookName@put:{book:id}",
@@ -39998,7 +39999,6 @@
             "replaceRegex": "",
             "imageStyle": "0"
         },
-        "loginJs": "",
         "tag": "17k小说"
     },
     {
@@ -40259,6 +40259,7 @@
             "content": "id.content@html##（本章未完，请翻页）|（本章完）"
         },
         "key": "https://www.118book.com/",
+        "loginJs": "{\n  \"url\": \"\"\n}",
         "searchRule": {
             "bookList": "id.main@tr!0",
             "name": "tag.a.0@text",
@@ -40292,7 +40293,6 @@
         "contentRule": {
             "content": "id.content@html##（本章未完，请翻页）|（本章完）"
         },
-        "loginJs": "{\n  \"url\": \"\"\n}",
         "tag": "顶点小说"
     },
     {
@@ -40352,6 +40352,7 @@
             "content": "id.content@html##笔趣阁.*最新章节！|最快更新.*最新章节！|本站域名.*com"
         },
         "key": "http://www.bqgwu.com/",
+        "loginJs": "{\n  \"url\": \"null\"\n}",
         "searchRule": {
             "bookList": "class.grid@tag.tr",
             "name": "tag.td.0@tag.a@text",
@@ -40390,7 +40391,6 @@
         "contentRule": {
             "content": "id.content@html##笔趣阁.*最新章节！|最快更新.*最新章节！|本站域名.*com"
         },
-        "loginJs": "{\n  \"url\": \"null\"\n}",
         "tag": "笔趣阁"
     },
     {
@@ -40534,6 +40534,7 @@
             "content": "id.content@html##请记住本书首发域名：|.net。|顶点小说手机版阅读网址："
         },
         "key": "http://www.biqugewu.net/",
+        "loginJs": "{\n  \"url\": \"\"\n}",
         "searchRule": {
             "bookList": "class.grid@tag.tr!0",
             "name": "tag.td.0@tag.a@text",
@@ -40565,7 +40566,6 @@
         "contentRule": {
             "content": "id.content@html##请记住本书首发域名：|.net。|顶点小说手机版阅读网址："
         },
-        "loginJs": "{\n  \"url\": \"\"\n}",
         "tag": "笔趣阁"
     },
     {
@@ -40623,6 +40623,7 @@
             "content": "id.htmlContent@html##34中文网.*最新章节！"
         },
         "key": "https://www.zw34.net/",
+        "loginJs": "{\n  \"url\": \"null\"\n}",
         "searchRule": {
             "bookList": "class.grid@tag.tr",
             "name": "tag.td.0@tag.a@text",
@@ -40660,7 +40661,6 @@
         "contentRule": {
             "content": "id.htmlContent@html##34中文网.*最新章节！"
         },
-        "loginJs": "{\n  \"url\": \"null\"\n}",
         "tag": "34中文"
     },
     {
@@ -40716,6 +40716,7 @@
             "content": "id.content@html"
         },
         "key": "https://www.blxs.la/",
+        "loginJs": "{\n  \"url\": \"null\"\n}",
         "searchRule": {
             "bookList": "class.grid@tag.tr!0",
             "name": "tag.td.0@text",
@@ -40751,7 +40752,6 @@
         "contentRule": {
             "content": "id.content@html"
         },
-        "loginJs": "{\n  \"url\": \"null\"\n}",
         "tag": "八一中文"
     },
     {
@@ -40812,6 +40812,7 @@
             "replaceRegex": "##\\(记住本站.*com\\)"
         },
         "key": "https://www.diyitxt.com/",
+        "loginJs": "{\n  \"url\": \"null\"\n}",
         "searchRule": {
             "bookList": "class.grid@tr!0||id.wrapper",
             "name": "tag.td.0@a@text||id.info@h1@text##\\（.*|\\(.*|免费阅读|全文.*阅读|最新章节|小说|笔趣阁|免费.*",
@@ -40852,7 +40853,6 @@
             "nextContentUrl": "text.下一页@href",
             "replaceRegex": "##\\(记住本站.*com\\)"
         },
-        "loginJs": "{\n  \"url\": \"null\"\n}",
         "tag": "第一小说"
     },
     {
@@ -41009,6 +41009,7 @@
             "replaceRegex": "##(“|‘|’|—|-|'|\"|<|>|，|,|「|!|（|《|『|【|～|~|：|；|、|#|%|¥|/|\\|·|A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z|a|b|c|d|e|f|g|h|i|j|k|l|m|n|o|p|q|r|s|t|u|v|w|x|y|z|0|[\\u5730\\u5740\\u767c\\u5e03\\u9801])\\n\\s{2}##$1"
         },
         "key": "https://www.dengbi2.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.searchresult",
             "name": "tag.h3.0@text",
@@ -41049,7 +41050,6 @@
             "content": "id.article.0@tag.p[!-1,-2]@text",
             "replaceRegex": "##(“|‘|’|—|-|'|\"|<|>|，|,|「|!|（|《|『|【|～|~|：|；|、|#|%|¥|/|\\|·|A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z|a|b|c|d|e|f|g|h|i|j|k|l|m|n|o|p|q|r|s|t|u|v|w|x|y|z|0|[\\u5730\\u5740\\u767c\\u5e03\\u9801])\\n\\s{2}##$1"
         },
-        "loginJs": "",
         "tag": "灯笔小说"
     },
     {
@@ -41105,6 +41105,7 @@
             "content": "class.content@textNodes"
         },
         "key": "https://www.qbxs520.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.searchcon@tag.ul!0",
             "name": "class.s2@tag.a.0@text",
@@ -41140,7 +41141,6 @@
         "contentRule": {
             "content": "class.content@textNodes"
         },
-        "loginJs": "",
         "tag": "全本小说屋"
     },
     {
@@ -41291,6 +41291,7 @@
             "content": "<js>java.aesBase64DecodeToString(JSON.parse(result).data,\"njlemeng20182017\",\"AES/CBC/PKCS5Padding\",\"1234567812345678\")</js>data.content"
         },
         "key": "https://zjyd.danmofun.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "<js>java.aesBase64DecodeToString(JSON.parse(result).data,\"njlemeng20182017\",\"AES/CBC/PKCS5Padding\",\"1234567812345678\")</js>data.bookList||data.moreList",
             "name": "title",
@@ -41332,7 +41333,6 @@
         "contentRule": {
             "content": "<js>java.aesBase64DecodeToString(JSON.parse(result).data,\"njlemeng20182017\",\"AES/CBC/PKCS5Padding\",\"1234567812345678\")</js>data.content"
         },
-        "loginJs": "",
         "tag": "指尖阅读"
     },
     {
@@ -41459,6 +41459,7 @@
             "replaceRegex": "##[（\\(]未完待续[\\)）]"
         },
         "key": "https://api.whcon.net",
+        "loginJs": "",
         "searchRule": {
             "bookList": "<js>java.aesBase64DecodeToString(JSON.parse(result).data,\"NOVELS2019031200\",\"AES/ECB/PKCS5Padding\",\"\")</js>$",
             "name": "book_title@put:{id:$.book_id}",
@@ -41489,7 +41490,6 @@
             "content": "<js>java.aesBase64DecodeToString(JSON.parse(result).data,\"NOVELS2019031200\",\"AES/ECB/PKCS5Padding\",\"\")</js>$",
             "replaceRegex": "##[（\\(]未完待续[\\)）]"
         },
-        "loginJs": "",
         "tag": "阅民小说"
     },
     {
@@ -41544,6 +41544,7 @@
             "replaceRegex": "##手机版.*|本章完.*"
         },
         "key": "https://api.meiguixsapp.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "data.list||data",
             "name": "name",
@@ -41575,7 +41576,6 @@
             "content": "<js>\nif(result.indexOf(\"404 Not Found\")!=-1){result=\"\";}\nresult</js>##一秒记住.*免费阅读！",
             "replaceRegex": "##手机版.*|本章完.*"
         },
-        "loginJs": "",
         "tag": "玫瑰小说"
     },
     {
@@ -41632,6 +41632,7 @@
             "replaceRegex": "##【送红包】.*|公众号.*"
         },
         "key": "https://m.nbbookne.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "<js>\nvar javaImport = new JavaImporter();\njavaImport.importPackage(\n    Packages.java.lang,\n    Packages.javax.crypto,\n    Packages.javax.crypto.spec,\n    Packages.android.util\n);\n\nwith(javaImport){\n    function decrypt(str){\n        var key=SecretKeySpec(String(\"ZKYm5vSUhvcG9IbXNZTG1pb2\").getBytes(),\"DESede\");\n        var iv=IvParameterSpec(String(\"01234567\").getBytes());\n        var bytes=Base64.decode(String(str).getBytes(),2);\n        var chipher=Cipher.getInstance(\"DESede/CBC/PKCS5Padding\");\n        chipher.init(2,key,iv);\n        return String(chipher.doFinal(bytes));\n    }\n}\ndecrypt(JSON.parse(result).data.replace(/(\\r\\n)|(\\n)|(\\r)/g,''))\n</js>result[:3]",
             "name": "book_name@put:{bid:$.book_id}",
@@ -41665,7 +41666,6 @@
             "content": "<js>\nvar javaImport = new JavaImporter();\njavaImport.importPackage(\n    Packages.java.lang,\n    Packages.javax.crypto.spec,\n    Packages.javax.crypto,\n    Packages.android.util\n);\n\nwith(javaImport){\n    function decrypt(str){\n        var key=SecretKeySpec(String(\"ZKYm5vSUhvcG9IbXNZTG1pb2\").getBytes(),\"DESede\");\n        var iv=IvParameterSpec(String(\"01234567\").getBytes());\n        var bytes=Base64.decode(String(str).getBytes(),2);\n        var chipher=Cipher.getInstance(\"DESede/CBC/PKCS5Padding\");\n        chipher.init(2,key,iv);\n        return String(chipher.doFinal(bytes));\n    }\n}\ndecrypt(JSON.parse(result).data.replace(/(\\r\\n)|(\\n)|(\\r)/g,''))\n</js>content",
             "replaceRegex": "##【送红包】.*|公众号.*"
         },
-        "loginJs": "",
         "tag": "小说亭网"
     },
     {
@@ -41721,6 +41721,7 @@
             "replaceRegex": "##温馨提示.*|大家记得收藏.*"
         },
         "key": "https://api.dgjiayuan.cn",
+        "loginJs": "",
         "searchRule": {
             "bookList": "<js>\nk = 'Shuew237HSFH242s';\nvar iv=String(result).substring(0, 16);\nvar data=String(result).substring(16);\naes=java.aesBase64DecodeToByteArray(data,k ,\"AES/CBC/PKCS5Padding\", iv);\nresize=Packages.cn.hutool.core.util.ArrayUtil.resize(aes,aes.length+1);\nIoUtil=Packages.cn.hutool.core.io.IoUtil\na=Packages.java.util.zip.InflaterInputStream(IoUtil.toStream(resize));\nread=IoUtil.read(a).toString();\nread\n</js>$.data[*]",
             "name": "$.title",
@@ -41753,7 +41754,6 @@
             "content": "<js>\n k = 'Shuew237HSFH242s';\nvar iv=String(result).substring(0, 16);\nvar data=String(result).substring(16);\naes=java.aesBase64DecodeToByteArray(data,k ,\"AES/CBC/PKCS5Padding\", iv);\nresize=Packages.cn.hutool.core.util.ArrayUtil.resize(aes,aes.length+1);\nIoUtil=Packages.cn.hutool.core.io.IoUtil\na=Packages.java.util.zip.InflaterInputStream(IoUtil.toStream(resize));\nread=IoUtil.read(a).toString();\nread\n</js>$.data",
             "replaceRegex": "##温馨提示.*|大家记得收藏.*"
         },
-        "loginJs": "",
         "tag": "爱阅小说"
     },
     {
@@ -41807,6 +41807,7 @@
             "content": "all"
         },
         "key": "https://api.abcxiaoshuoapp.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "data.list",
             "name": "name",
@@ -41837,7 +41838,6 @@
         "contentRule": {
             "content": "all"
         },
-        "loginJs": "",
         "tag": "abc小说"
     },
     {
@@ -41885,6 +41885,7 @@
             "imageStyle": "0"
         },
         "key": "https://www.ixs.la",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.item",
             "name": "tag.a.1@text",
@@ -41909,7 +41910,6 @@
             "content": "id.content@html",
             "imageStyle": "0"
         },
-        "loginJs": "",
         "tag": "爱小说啦"
     },
     {
@@ -41964,6 +41964,7 @@
             "content": "Data.Content"
         },
         "key": "https://android.xxsy.net",
+        "loginJs": "https://www.xxsy.net",
         "searchRule": {
             "bookList": "a",
             "name": ".title@text",
@@ -41995,7 +41996,6 @@
         "contentRule": {
             "content": "Data.Content"
         },
-        "loginJs": "https://www.xxsy.net",
         "tag": "潇湘书院"
     },
     {
@@ -42048,6 +42048,7 @@
             "imageStyle": "0"
         },
         "key": "http://www.shanwen.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.bookbox",
             "name": "tag.h4@text",
@@ -42077,7 +42078,6 @@
             "replaceRegex": "##感谢.*打赏.*|\\【看书福利.*|\\（未完待续\\）|无弹窗.*|\\【加入书签.*",
             "imageStyle": "0"
         },
-        "loginJs": "",
         "tag": "闪文书库"
     },
     {
@@ -42131,6 +42131,7 @@
             "imageStyle": "0"
         },
         "key": "http://www.yetianlian.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.bookbox",
             "name": "tag.h4@text",
@@ -42161,7 +42162,6 @@
             "replaceRegex": "##http://www.yetianlian.com.*.html|请记住本书首发.*",
             "imageStyle": "0"
         },
-        "loginJs": "",
         "tag": "夜天连看"
     },
     {
@@ -42214,6 +42214,7 @@
             "imageStyle": "0"
         },
         "key": "https://www.99mk.la",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.bookbox",
             "name": "tag.h4@text",
@@ -42243,7 +42244,6 @@
             "replaceRegex": "##请记住本书首发.*",
             "imageStyle": "0"
         },
-        "loginJs": "",
         "tag": "鸟书小说"
     },
     {
@@ -42305,6 +42305,7 @@
             "imageStyle": "0"
         },
         "key": "http://www.ujxsw.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.shulist@tag.ul",
             "name": "tag.a.0@text",
@@ -42343,7 +42344,6 @@
             "content": "class.read-content@html##.*免费阅读！|佰度搜索.*|.*悠久小说.*|最新网址：www.ujxsw.com",
             "imageStyle": "0"
         },
-        "loginJs": "",
         "tag": "悠久小说"
     },
     {
@@ -42395,6 +42395,7 @@
             "content": "<js>java.aesBase64DecodeToString(JSON.parse(result).data,\"NOVELS2019031200\",\"AES/ECB/PKCS5Padding\",\"\")</js>$"
         },
         "key": "https://api.255zw.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "<js>java.aesBase64DecodeToString(JSON.parse(result).data,\"NOVELS2019031200\",\"AES/ECB/PKCS5Padding\",\"\")</js>$\n",
             "name": "book_title@put:{id:book_id}",
@@ -42423,7 +42424,6 @@
         "contentRule": {
             "content": "<js>java.aesBase64DecodeToString(JSON.parse(result).data,\"NOVELS2019031200\",\"AES/ECB/PKCS5Padding\",\"\")</js>$"
         },
-        "loginJs": "",
         "tag": "忽忽小说"
     },
     {
@@ -42489,6 +42489,7 @@
             "content": "<js>\nvar javaImport = new JavaImporter();\njavaImport.importPackage(\n    Packages.java.lang,\n    Packages.javax.crypto.spec,\n    Packages.javax.crypto,\n    Packages.android.util\n);\n\nwith(javaImport){\n    function decrypt(str){\n        var key=SecretKeySpec(String(\"ZKYm5vSUhvcG9IbXNZTG1pb2\").getBytes(),\"DESede\");\n        var iv=IvParameterSpec(String(\"01234567\").getBytes());\n        var bytes=Base64.decode(String(str).getBytes(),2);\n        var chipher=Cipher.getInstance(\"DESede/CBC/PKCS5Padding\");\n        chipher.init(2,key,iv);\n        return String(chipher.doFinal(bytes));\n    }\n}\ndecrypt(JSON.parse(result).data.replace(/(\\r\\n)|(\\n)|(\\r)/g,''))\n</js>content"
         },
         "key": "http://api.sz456.com.cn",
+        "loginJs": "",
         "searchRule": {
             "bookList": "<js>\nvar javaImport = new JavaImporter();\njavaImport.importPackage(\n    Packages.java.lang,\n    Packages.javax.crypto,\n    Packages.javax.crypto.spec,\n    Packages.android.util\n);\n\nwith(javaImport){\n    function decrypt(str){\n        var key=SecretKeySpec(String(\"ZKYm5vSUhvcG9IbXNZTG1pb2\").getBytes(),\"DESede\");\n        var iv=IvParameterSpec(String(\"01234567\").getBytes());\n        var bytes=Base64.decode(String(str).getBytes(),2);\n        var chipher=Cipher.getInstance(\"DESede/CBC/PKCS5Padding\");\n        chipher.init(2,key,iv);\n        return String(chipher.doFinal(bytes));\n    }\n}\ndecrypt(JSON.parse(result).data.replace(/(\\r\\n)|(\\n)|(\\r)/g,''))\n</js>result",
             "name": "book_name@put:{bid:$.book_id}",
@@ -42531,7 +42532,6 @@
         "contentRule": {
             "content": "<js>\nvar javaImport = new JavaImporter();\njavaImport.importPackage(\n    Packages.java.lang,\n    Packages.javax.crypto.spec,\n    Packages.javax.crypto,\n    Packages.android.util\n);\n\nwith(javaImport){\n    function decrypt(str){\n        var key=SecretKeySpec(String(\"ZKYm5vSUhvcG9IbXNZTG1pb2\").getBytes(),\"DESede\");\n        var iv=IvParameterSpec(String(\"01234567\").getBytes());\n        var bytes=Base64.decode(String(str).getBytes(),2);\n        var chipher=Cipher.getInstance(\"DESede/CBC/PKCS5Padding\");\n        chipher.init(2,key,iv);\n        return String(chipher.doFinal(bytes));\n    }\n}\ndecrypt(JSON.parse(result).data.replace(/(\\r\\n)|(\\n)|(\\r)/g,''))\n</js>content"
         },
-        "loginJs": "",
         "tag": "蜂毒小说"
     },
     {
@@ -42588,6 +42588,7 @@
             "content": "data.content"
         },
         "key": "http://door.tl05.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "data.list",
             "name": "name",
@@ -42621,7 +42622,6 @@
         "contentRule": {
             "content": "data.content"
         },
-        "loginJs": "",
         "tag": "乐兔阅读"
     },
     {
@@ -42670,6 +42670,7 @@
             "content": "id.contents@html##cxzww.com"
         },
         "key": "http://www.fantuankanshu.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.bdsub@tag.tr!0",
             "name": "tag.a.0@text",
@@ -42695,7 +42696,6 @@
         "contentRule": {
             "content": "id.contents@html##cxzww.com"
         },
-        "loginJs": "",
         "tag": "饭团看书"
     },
     {
@@ -42743,6 +42743,7 @@
             "content": "id.content@tag.p@text##ranwen.la"
         },
         "key": "http://www.aiyueshuxiang.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.search-list@tag.li!0",
             "name": "tag.a.0@text",
@@ -42767,7 +42768,6 @@
         "contentRule": {
             "content": "id.content@tag.p@text##ranwen.la"
         },
-        "loginJs": "",
         "tag": "爱阅书香"
     },
     {
@@ -42816,6 +42816,7 @@
             "content": "id.contents@html##fantuankanshu.com"
         },
         "key": "http://www.baimengshu.com/",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.bdsub@tag.tr!0",
             "name": "tag.a.0@text",
@@ -42841,7 +42842,6 @@
         "contentRule": {
             "content": "id.contents@html##fantuankanshu.com"
         },
-        "loginJs": "",
         "tag": "百盟书网"
     },
     {
@@ -42890,6 +42890,7 @@
             "content": "id.contents@html##点击下载本站.*免费畅读！"
         },
         "key": "http://www.ddxs.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.bdsub@tag.tr!0",
             "name": "tag.a.0@text",
@@ -42915,7 +42916,6 @@
         "contentRule": {
             "content": "id.contents@html##点击下载本站.*免费畅读！"
         },
-        "loginJs": "",
         "tag": "顶点小说"
     },
     {
@@ -42965,6 +42965,7 @@
             "imageStyle": "0"
         },
         "key": "https://www.xhsxsw.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.novelslist2@tag.li!0",
             "name": "tag.a.0@text",
@@ -42991,7 +42992,6 @@
             "content": "id.content@html",
             "imageStyle": "0"
         },
-        "loginJs": "",
         "tag": "番茄小说"
     },
     {
@@ -43042,6 +43042,7 @@
             "content": "id.table_container@html##\\（记住本站网址.*能进入本站\\）"
         },
         "key": "http://www.kanshutang.org",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.box1@class.list",
             "name": "tag.a.0@text",
@@ -43069,7 +43070,6 @@
         "contentRule": {
             "content": "id.table_container@html##\\（记住本站网址.*能进入本站\\）"
         },
-        "loginJs": "",
         "tag": "看 书 堂"
     },
     {
@@ -43128,6 +43128,7 @@
             "content": "$.data"
         },
         "key": "https://api.97yd.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "$..data[*]",
             "name": "$.title",
@@ -43163,7 +43164,6 @@
         "contentRule": {
             "content": "$.data"
         },
-        "loginJs": "",
         "tag": "必看悦读"
     },
     {
@@ -43209,6 +43209,7 @@
             "content": "id.htmlContent@html"
         },
         "key": "https://www.janpn.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "class.list@tag.a",
             "name": "class.shop-info.0@text##\\《|\\》",
@@ -43231,7 +43232,6 @@
         "contentRule": {
             "content": "id.htmlContent@html"
         },
-        "loginJs": "",
         "tag": "键盘小说"
     },
     {
@@ -43293,6 +43293,7 @@
             "imageStyle": "0"
         },
         "key": "https://www.yushuge.info",
+        "loginJs": "",
         "searchRule": {
             "bookList": "tbody tr!0",
             "name": "tag.td.0@text",
@@ -43331,7 +43332,6 @@
             "replaceRegex": "##御书阁.*|.*最新章节！",
             "imageStyle": "0"
         },
-        "loginJs": "",
         "tag": "御 书 阁"
     },
     {
@@ -43400,6 +43400,7 @@
             "imageStyle": "0"
         },
         "key": "https://www.qidian.com/##",
+        "loginJs": "https://passport.yuewen.com/yuewen.html?appid=13",
         "searchRule": {
             "bookList": ".book-img-text .res-book-item",
             "name": "h2 a@text<js>var 离=['replace','trim'];(function(秋,苁){var 草=function(扬){while(--扬){秋['push'](秋['shift']());}};草(++苁);}(离,0x1a2));var 秋=function(莲,苏){莲=莲-0x0;var 苁=离[莲];return 苁;};String(result)[秋('0x0')](/^\\s*《|》\\s*$|TXT下载.*/gi,'')[秋('0x1')]();</js>",
@@ -43447,7 +43448,6 @@
             "sourceRegex": "",
             "imageStyle": "0"
         },
-        "loginJs": "https://passport.yuewen.com/yuewen.html?appid=13",
         "tag": "起点中文(登陆看书)"
     },
     {
@@ -43505,6 +43505,7 @@
             "content": ".content p@textNodes"
         },
         "key": "❀.zongheng",
+        "loginJs": "https://passport.zongheng.com/waplogin.do",
         "searchRule": {
             "bookList": "<js>\nvar keyword = baseUrl.match(/keyword=([^=&]+)/)[1];\n\nvar searchBooks = JSON.parse(\n  String(\n    java.ajax(\n      'https://m.zongheng.com/h5/ajax/search?h5=1&pageNum=1&field=all&pageCount=5&keywords=' +\n        keyword\n    )\n  )\n).searchlist.searchBooks;\n\nvar J = org.jsoup.Jsoup.parse(String(result));\n\nvar searchResults = J.select('.search-result-list').toArray();\n\nsearchBooks.map(o => {\n  return {\n    id: o.bookId,\n    name: o.bookName,\n    author: o.authorName,\n    intro: o.description,\n    kind: [\n      o.serialStatus == 0 ? '连载' : '完结',\n      String(\n        J.select('.bookinfo a')\n          .eq(1)\n          .text()\n      )\n    ].join(','),\n    last:\n      o.updteChapterName + ' · ' +\n      new Date(o.updateTime).toISOString().replace(/T.*/, ''),\n    cover: 'http://static.zongheng.com/upload' + o.coverUrl,\n    wordCount: String(\n      J.select('.bookinfo span')\n        .eq(1)\n        .text()\n    ),\n    url:\n      'http://book.zongheng.com/book/' +\n      o.bookId + '.html'\n  };\n});\n</js>",
             "name": "name",
@@ -43541,7 +43542,6 @@
         "contentRule": {
             "content": ".content p@textNodes"
         },
-        "loginJs": "https://passport.zongheng.com/waplogin.do",
         "tag": "纵横排行榜"
     },
     {
@@ -43585,6 +43585,7 @@
             "content": "@JSon:$..body&&$..cpContent@js:result.replace(/请安装.*/g,\"\")"
         },
         "key": "https://api.zhuishushenqi.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "@JSon:$..books[*]",
             "name": "@JSon:$.title",
@@ -43607,7 +43608,6 @@
         "contentRule": {
             "content": "@JSon:$..body&&$..cpContent@js:result.replace(/请安装.*/g,\"\")"
         },
-        "loginJs": "",
         "tag": "追书排行榜"
     },
     {
@@ -43658,6 +43658,7 @@
             "imageStyle": "FULL"
         },
         "key": "http://yz4.chaoxing.com",
+        "loginJs": "",
         "searchRule": {
             "bookList": "$.[*]",
             "name": "$.name",
@@ -43685,7 +43686,6 @@
             "replaceRegex": "##src=\"([^\"]+)\" data-",
             "imageStyle": "FULL"
         },
-        "loginJs": "",
         "tag": "超星图书·出版"
     },
     {
@@ -43730,6 +43730,7 @@
             "content": "body@html"
         },
         "key": "http://es.bookan.com.cn1",
+        "loginJs": "",
         "searchRule": {
             "bookList": "@JSon:$.*[?(@.format==3)]",
             "name": "$.resourceName",
@@ -43751,7 +43752,6 @@
         "contentRule": {
             "content": "body@html"
         },
-        "loginJs": "",
         "tag": "无锡图书馆·出版"
     }
 ]
